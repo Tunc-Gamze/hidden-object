@@ -1,0 +1,72 @@
+import { sprite } from './sprites.js';
+import { formatTime } from '../game/session.js';
+
+const searchIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>';
+
+export function createGameView(root, level, onRestart, onHint) {
+  root.innerHTML = `
+    <header class="site-header"><a class="brand" href="/" aria-label="Saklı Köşe, başa dön"><span class="brand-icon">${searchIcon}</span>Saklı Köşe<span class="brand-dot">.</span></a><span class="edition">KÜÇÜK BİR KEŞİF MOLASI</span><span class="demo-badge">Oynanabilir demo</span></header>
+    <main>
+      <section class="level-heading" aria-labelledby="level-title"><div><p class="eyebrow">${level.label ?? level.id} <span> / </span> ${level.subtitle.toLocaleUpperCase('tr')}</p><h1 id="level-title">${level.name}</h1><p class="description">Her eşyanın bir yeri, her köşenin bir sırrı var.</p></div><div class="stats"><div class="stat"><span class="stat-label">KALAN NESNE</span><strong><span id="remaining">${level.objects.length}</span><span class="stat-total"> / ${level.objects.length}</span></strong></div><span class="stat-divider"></span><div class="stat"><span class="stat-label">GEÇEN SÜRE</span><strong id="timer">00:00</strong></div><span class="stat-divider"></span><div class="stat"><span class="stat-label">SKOR</span><strong id="score">—</strong></div></div></section>
+      <section class="play-area" aria-label="Oyun alanı"><div class="scene" id="scene" aria-label="Odadaki nesneleri bul" aria-busy="true" inert></div><div class="scene-caption"><span><i class="live-dot"></i> <span id="scene-status">Oda hazırlanıyor…</span></span><span class="difficulty">${level.difficulty} tempo <span>✦</span></span></div></section>
+      <section class="checklist" aria-labelledby="checklist-title"><div class="checklist-heading"><h2 id="checklist-title">Küçük keşifler <span id="found-count">0 / ${level.objects.length}</span></h2><button class="hint-button" type="button" disabled>İpucu</button></div><ul class="object-list">${level.objects.map(object => `<li data-list-id="${object.id}"><span class="item-art">${sprite(object.sprite)}</span><span class="item-name">${object.name}</span><span class="item-check" aria-hidden="true">✓</span></li>`).join('')}</ul><div class="progress-track" role="progressbar" aria-label="Bulunan nesneler" aria-valuemin="0" aria-valuemax="${level.objects.length}" aria-valuenow="0"><div id="progress-fill"></div></div></section>
+      <p class="footnote">Acele etme. Biraz dikkat, biraz merak yeter.</p>
+      <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
+    </main>
+    <footer><span>SAKLI KÖŞE</span><span>Bir oda. ${level.objects.length} küçük keşif.</span></footer>
+    <dialog id="completion" aria-labelledby="completion-title"><div class="completion-content"><span class="completion-symbol" aria-hidden="true">✦</span><p class="eyebrow">HER ŞEY YERİNİ BULDU</p><h2 id="completion-title">Seviye Tamamlandı</h2><p>Bu odanın bütün küçük sırlarını keşfettin.</p><dl class="results"><div><dt>Bulunan nesne</dt><dd id="result-found"></dd></div><div><dt>Yanlış tıklama</dt><dd id="result-mistakes"></dd></div><div><dt>Tamamlama süresi</dt><dd id="result-time"></dd></div><div><dt>Kullanılan ipucu</dt><dd id="result-hints"></dd></div><div class="total-score"><dt>Toplam skor</dt><dd id="result-score"></dd></div></dl><button class="replay" type="button">Tekrar Oyna <span aria-hidden="true">↻</span></button></div></dialog>`;
+
+  const find = selector => root.querySelector(selector);
+  const dialog = find('#completion');
+  let ready = false;
+  let designMode = false;
+  find('.hint-button').addEventListener('click', onHint);
+  find('.replay').addEventListener('click', () => {
+    dialog.close();
+    onRestart();
+    find('.object-target').focus({ preventScroll: true });
+  });
+  dialog.addEventListener('cancel', event => event.preventDefault());
+
+  return {
+    scene: find('#scene'),
+    setReady(isDesignMode = false) {
+      ready = true;
+      designMode = isDesignMode;
+      find('#scene').inert = false;
+      find('#scene').setAttribute('aria-busy', 'false');
+      find('#scene-status').textContent = `Odaya göz gezdir, ${level.objects.length} nesneyi keşfet.`;
+    },
+    setError() { find('#scene-status').textContent = 'Oda yüklenemedi. Sayfayı yenileyerek tekrar dene.'; },
+    tick(session) { find('#timer').textContent = formatTime(session.elapsedMs); },
+    update(session, foundId) {
+      find('#remaining').textContent = session.remaining;
+      find('#score').textContent = session.score;
+      find('.hint-button').textContent = `İpucu (${session.remainingHints})`;
+      find('.hint-button').disabled = !ready || designMode || session.complete || session.remainingHints === 0;
+      find('.hint-button').title = `Bir nesnenin yerini vurgular. −${session.rules.score.hintPenalty} puan`;
+      find('#found-count').textContent = `${session.found.size} / ${level.objects.length}`;
+      find('#progress-fill').style.width = `${session.found.size / level.objects.length * 100}%`;
+      find('.progress-track').setAttribute('aria-valuenow', session.found.size);
+      for (const item of find('.object-list').children) {
+        const found = session.found.has(item.dataset.listId);
+        item.classList.toggle('is-found', found);
+        const name = level.objects.find(object => object.id === item.dataset.listId).name;
+        item.setAttribute('aria-label', `${name}${found ? ', bulundu' : ', aranıyor'}`);
+      }
+      find('#announcement').textContent = foundId ? `${level.objects.find(object => object.id === foundId).name} bulundu. ${session.remaining} nesne kaldı.` : '';
+      this.tick(session);
+    },
+    complete(session) {
+      find('#result-found').textContent = `${session.found.size} / ${level.objects.length}`;
+      find('#result-mistakes').textContent = session.mistakes;
+      find('#result-time').textContent = formatTime(session.elapsedMs);
+      find('#result-hints').textContent = session.usedHints;
+      find('#result-score').textContent = session.score;
+      dialog.showModal();
+    },
+    announceHint(session) {
+      find('#announcement').textContent = `Bir nesnenin konumu vurgulandı. ${session.remainingHints} ipucu kaldı. Skor: ${session.score}.`;
+    },
+  };
+}
