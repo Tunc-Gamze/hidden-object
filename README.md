@@ -32,6 +32,7 @@ src/levels/reading-room.js   Sahne, nesneler, koordinatlar, hit alanları ve zor
 src/levels/index.js          Seviye kayıtları
 src/game/session.js          DOM'dan bağımsız oyun oturumu ve süre hesabı
 src/game/config.js           Merkezi ipucu ve skor varsayılanları
+src/game/placement.js        Sınırlı arama ile çakışmasız oturum yerleşimi
 src/dev/level-designer.js    Yalnızca geliştirme modunda koordinat aracı
 src/ui/sprites.js            Nesne çizimleri (sahne ve listede ortak)
 src/ui/scene.js              Nesne yerleşimi, tıklama, görsel geri bildirim
@@ -40,6 +41,7 @@ src/main.js                 Modüllerin bağlantısı ve yaşam döngüsü
 src/styles.css              Responsive arayüz
 scripts/serve.mjs            Bağımlılıksız yerel HTTP sunucusu
 tests/session.test.js        Oyun kuralları ve mobil hedef geometrisi testleri
+tests/placement.test.js      Yerleşim, tekrar oynama, fallback ve ipucu testleri
 ```
 
 ## Seviye verisi
@@ -50,6 +52,7 @@ Yeni oda için `src/levels/` altında aynı veri şemasına sahip bir dosya olu�
 - `scene`: görsel yolu, doğal en/boy oranı, erişilebilir açıklama.
 - `objects`: benzersiz `id`, `name`, `sprite`, `difficulty`, `rotation`.
 - `x`, `y`: nesnenin **merkezinin** sahne içindeki 0–1 arası konumu.
+- `possiblePositions`: her nesne için tasarımcı tarafından seçilen geçerli konumlar; aynı 0–1 koordinat sistemi kullanılır. `x/y` doğrulanmış başlangıç/fallback yerleşimi olarak korunur.
 - `width`, `height`: sahneye oranlı görsel boyutları.
 - `hit.width`, `hit.height`: sahneye oranlı dokunma alanları; UI en az 44 × 44 CSS piksel uygular.
 - `label`: arayüzdeki oda etiketi.
@@ -72,6 +75,27 @@ Testler tekrar tıklamayı, yanlış sayacını, sürenin tamamlanmada durmasın
 `npm.cmd run dev` ile başlatın ve **http://localhost:5173/?design=1** adresini açın. Sahnenin herhangi bir noktasına, nesneler dahil, tıklayın. Araç yüzde X/Y ve level verisine yapıştırılacak `x: 0.5410, y: 0.5030` biçimini gösterir. Kopyala butonu bu 0–1 biçimini panoya aktarır. Pano erişimi yoksa alanı seçip elle kopyalayabilirsiniz. Tasarım modunda tıklamalar oyuna iletilmez ve süre ilerlemez; oyuncu moduna dönüş yeni oturum başlatır.
 
 Normal URL'de araç görünmez veya yüklenmez. `npm.cmd start` ile çalıştırıldığında `?design=1` etkisizdir ve `/src/dev/` dosyaları HTTP 404 döner. `NODE_ENV=production` ayarı da geliştirme modunu kapatır. Bu Node sunucusu `runtime-config.js` dosyasını üretir; farklı statik hosting kullanılırsa bu modül `export const development = false;` olarak sağlanmalı ve `src/dev/` dağıtıma dahil edilmemelidir.
+
+Kopyalama biçimi seçicisinde **Level verisi (0–1)** varsayılandır: `{ x: 0.4250, y: 0.6820 }` çıktısını doğrudan `possiblePositions` dizisine ekleyin. **Yüzde (0–100)** seçeneği `{ x: 42.50, y: 68.20 }` biçiminde tasarım notu üretir; bu yüzde değerlerini level verisine doğrudan yapıştırmayın.
+
+## Rastgele yerleşim
+
+Her başlangıçta ve Tekrar Oyna işleminde `GameSession.objects` bağımsız bir yerleşim alır; seviye tanımı değişmez. Sahne görseli, hitbox, başarı animasyonu ve ipucu aynı oturum nesnelerinin koordinatlarını kullanır. Tekrar oynamada önceki konumlar mümkün olduğunca elenir. Bir nesne için `possiblePositions` yoksa eski `x/y` tanımı desteklenir.
+
+```js
+possiblePositions: [
+  { x: .778, y: .803 },
+  { x: .72, y: .53 },
+  { x: .30, y: .66 },
+  { x: .65, y: .38 },
+]
+```
+
+Yerleşim araması `placement.maxAttempts` ile sınırlıdır. Önce tüm nesnelerin konum değiştirdiği çözüm aranır; sonra aynı konumların da kullanılabildiği çözüm denenir. İkisi de başarısızsa çakışma kontrolünden geçen `x/y` başlangıç yerleşimi kullanılır. Başlangıç yerleşimi de geçersizse hatalı seviye açık bir hata üretir; üst üste hedefler oluşturulmaz. Yeni seviye tasarlarken güvenli bir başlangıç yerleşimi de sağlayın.
+
+Çakışma kontrolü en küçük desteklenen sahne genişliğinde (`minSceneWidth: 279`, 320px telefon ekranı için) 44px dokunma alanlarını ve `gap` boşluğunu dikkate alır. Konumlar ekran boyutu değişince yeniden üretilmez. Gelecekte 20 nesneden 8 hedef seçimi, seviye kataloğundan bir oturum hedef kümesi seçilerek yerleşimden önce eklenebilir; katalog ve oturum nesneleri zaten ayrıdır. Bu sürüm sekiz nesnenin tamamını kullanır.
+
+Yerleşim güncellemesi: **13 test geçti**. Sabit tohumla 200 ardışık yerleşimde her nesne değişti; 279–1080px sahne genişliklerinde çakışma görülmedi. Tarayıcıda üç tamamlama/yeniden oynama döngüsünde sekiz nesnenin konumu değişti, ipuçları yeni hedefe hizalandı ve önceki oyun durumu temizlendi.
 
 ## İkinci aşama doğrulaması
 

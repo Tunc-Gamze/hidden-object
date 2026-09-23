@@ -10,31 +10,36 @@ export function createScene(container, level, onFind, onMiss) {
   container.append(background);
   const buttons = new Map();
 
-  for (const object of level.objects) {
-    const art = document.createElement('div');
-    art.className = 'object-art';
-    art.style.cssText = `left:${object.x * 100}%;top:${object.y * 100}%;width:${object.width * 100}%;height:${object.height * 100}%;--rotation:${object.rotation || 0}deg`;
-    art.innerHTML = sprite(object.sprite);
-    const target = document.createElement('button');
-    target.className = 'object-target';
-    target.type = 'button';
-    target.dataset.objectId = object.id;
-    target.setAttribute('aria-label', object.name);
-    target.style.cssText = `left:${object.x * 100}%;top:${object.y * 100}%;width:${object.hit.width * 100}%;height:${object.hit.height * 100}%`;
-    target.addEventListener('click', event => {
-      event.stopPropagation();
-      if (onFind(object.id)) {
-        target.classList.add('is-found');
-        target.setAttribute('aria-label', `${object.name}, bulundu`);
-        target.setAttribute('aria-disabled', 'true');
-        target.tabIndex = -1;
-        art.classList.add('is-found');
-        feedback(container, object.x * 100, object.y * 100, true);
-      }
-    });
-    container.append(art, target);
-    buttons.set(object.id, { art, target });
+  function renderObjects(objects) {
+    for (const { art, target } of buttons.values()) { art.remove(); target.remove(); }
+    buttons.clear();
+    for (const object of objects) {
+      const art = document.createElement('div');
+      art.className = 'object-art';
+      art.style.cssText = `left:${object.x * 100}%;top:${object.y * 100}%;width:${object.width * 100}%;height:${object.height * 100}%;--rotation:${object.rotation || 0}deg`;
+      art.innerHTML = sprite(object.sprite);
+      const target = document.createElement('button');
+      target.className = 'object-target';
+      target.type = 'button';
+      target.dataset.objectId = object.id;
+      target.setAttribute('aria-label', object.name);
+      target.style.cssText = `left:${object.x * 100}%;top:${object.y * 100}%;width:${object.hit.width * 100}%;height:${object.hit.height * 100}%`;
+      target.addEventListener('click', event => {
+        event.stopPropagation();
+        if (onFind(object.id)) {
+          target.classList.add('is-found');
+          target.setAttribute('aria-label', `${object.name}, bulundu`);
+          target.setAttribute('aria-disabled', 'true');
+          target.tabIndex = -1;
+          art.classList.add('is-found');
+          feedback(container, object.x * 100, object.y * 100, true);
+        }
+      });
+      container.append(art, target);
+      buttons.set(object.id, { art, target });
+    }
   }
+  renderObjects(level.objects);
 
   container.addEventListener('click', event => {
     const bounds = container.getBoundingClientRect();
@@ -52,16 +57,9 @@ export function createScene(container, level, onFind, onMiss) {
       container.append(ring);
       setTimeout(() => ring.remove(), 2100);
     },
-    reset() {
+    reset(objects = level.objects) {
       container.querySelectorAll('.feedback,.hint-ring').forEach(element => element.remove());
-      for (const object of level.objects) {
-        const { art, target } = buttons.get(object.id);
-        art.classList.remove('is-found');
-        target.classList.remove('is-found');
-        target.removeAttribute('aria-disabled');
-        target.setAttribute('aria-label', object.name);
-        target.tabIndex = 0;
-      }
+      renderObjects(objects);
     },
   };
 }

@@ -1,17 +1,20 @@
 import { rulesFor } from './config.js';
+import { createPlacement } from './placement.js';
 
 /** Pure game state. No DOM, scene rendering, or level-specific rules. */
 export class GameSession {
-  constructor(level, now = () => performance.now()) {
+  constructor(level, now = () => performance.now(), random = Math.random) {
     this.level = level;
     this.now = now;
+    this.random = random;
     this.rules = rulesFor(level);
     this.ids = new Set(level.objects.map(object => object.id));
     if (!this.ids.size || this.ids.size !== level.objects.length) throw new Error('Level needs unique object ids.');
     this.restart();
   }
 
-  restart() {
+  restart({ reroll = true } = {}) {
+    if (reroll || !this.objects) this.objects = createPlacement(this.level, this.objects, this.random);
     this.found = new Set();
     this.mistakes = 0;
     this.usedHints = 0;
@@ -44,7 +47,7 @@ export class GameSession {
 
   useHint(random = Math.random) {
     if (this.complete || this.remainingHints === 0) return null;
-    const candidates = this.level.objects.filter(object => !this.found.has(object.id));
+    const candidates = this.objects.filter(object => !this.found.has(object.id));
     const selected = candidates[Math.min(candidates.length - 1, Math.max(0, Math.floor(random() * candidates.length)))];
     this.usedHints += 1;
     this.score = Math.max(0, this.score - this.rules.score.hintPenalty);

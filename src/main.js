@@ -11,7 +11,7 @@ let completionTimeout;
 const view = createGameView(document.querySelector('#app'), initialLevel, () => {
   clearTimeout(completionTimeout);
   session.restart();
-  scene.reset();
+  scene.reset(session.objects);
   view.scene.inert = false;
   view.update(session);
 }, () => {
@@ -22,7 +22,7 @@ const view = createGameView(document.querySelector('#app'), initialLevel, () => 
   view.announceHint(session);
 });
 
-const scene = createScene(view.scene, initialLevel, id => {
+const scene = createScene(view.scene, { ...initialLevel, objects: session.objects }, id => {
   if (!session.find(id)) return false;
   view.update(session, id);
   if (session.complete) {
@@ -42,7 +42,7 @@ try {
     const { attachLevelDesigner } = await import('./dev/level-designer.js');
     attachLevelDesigner(view.scene);
   }
-  session.restart(); // Loading time is not play time.
+  session.restart({ reroll: false }); // Loading time is not play time.
   view.setReady(designMode);
   view.update(session);
   if (!designMode) setInterval(() => { if (!session.complete) view.tick(session); }, 250);
