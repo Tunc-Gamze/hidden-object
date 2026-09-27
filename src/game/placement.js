@@ -3,9 +3,12 @@
 export function placementBounds(object, level) {
   const width = level.placement?.minSceneWidth ?? 279;
   const height = width * level.scene.height / level.scene.width;
+  const angle = (object.rotation || 0) * Math.PI / 180;
+  const visualWidth = Math.abs(object.width * width * Math.cos(angle)) + Math.abs(object.height * height * Math.sin(angle));
+  const visualHeight = Math.abs(object.width * width * Math.sin(angle)) + Math.abs(object.height * height * Math.cos(angle));
   return { x: object.x * width, y: object.y * height,
-    width: Math.max(44, object.hit.width * width),
-    height: Math.max(44, object.hit.height * height) };
+    width: Math.max(44, object.hit.width * width, visualWidth),
+    height: Math.max(44, object.hit.height * height, visualHeight) };
 }
 
 export function fits(object, placed, level) {
@@ -37,7 +40,7 @@ export function createPlacement(level, previous = [], random = Math.random) {
     return shuffle(positions, random).map(position => ({ ...object, x: position.x, y: position.y }));
   });
   const changed = object => !old.has(object.id) || object.x !== old.get(object.id).x || object.y !== old.get(object.id).y;
-  const budget = level.placement?.maxAttempts ?? 10000;
+  const budget = Math.min(100000, Math.max(0, Math.floor(level.placement?.maxAttempts ?? 10000)));
 
   // First try to move every object. If constrained, permit unchanged positions.
   for (const requireChange of [true, false]) {

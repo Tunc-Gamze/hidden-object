@@ -1,52 +1,147 @@
-import { initialLevel } from './levels/index.js';
+import { levels } from './levels/index.js';
 import { GameSession } from './game/session.js';
+import { ProgressStore } from './game/progress.js';
+import { SoundPlayer } from './audio/sound.js';
 import { createScene } from './ui/scene.js';
 import { createGameView } from './ui/game-view.js';
+import { showLevelSelect } from './ui/level-select.js';
 import { development } from '/runtime-config.js';
 
-const designMode = development && new URLSearchParams(location.search).get('design') === '1';
+const root = document.querySelector('#app');
+const progress = new ProgressStore(levels);
+const sound = new SoundPlayer(progress.data.sound);
+const query = new URLSearchParams(location.search);
+const designMode = development && query.get('design') === '1';
+let active = null;
 
-const session = new GameSession(initialLevel);
-let completionTimeout;
-const view = createGameView(document.querySelector('#app'), initialLevel, () => {
-  clearTimeout(completionTimeout);
-  session.restart();
-  scene.reset(session.objects);
-  view.scene.inert = false;
-  view.update(session);
-}, () => {
-  const object = session.useHint();
-  if (!object) return;
-  scene.hint(object);
-  view.update(session);
-  view.announceHint(session);
-});
-
-const scene = createScene(view.scene, { ...initialLevel, objects: session.objects }, id => {
-  if (!session.find(id)) return false;
-  view.update(session, id);
-  if (session.complete) {
-    view.scene.inert = true;
-    completionTimeout = setTimeout(() => view.complete(session), 650);
-  }
-  return true;
-}, () => {
-  if (!session.miss()) return false;
-  view.update(session);
-  return true;
-});
-
-try {
-  await scene.ready;
-  if (designMode) {
-    const { attachLevelDesigner } = await import('./dev/level-designer.js');
-    attachLevelDesigner(view.scene);
-  }
-  session.restart({ reroll: false }); // Loading time is not play time.
-  view.setReady(designMode);
-  view.update(session);
-  if (!designMode) setInterval(() => { if (!session.complete) view.tick(session); }, 250);
-} catch (error) {
-  view.setError();
-  console.error('Scene could not be loaded:', error);
+function leaveLevel() {
+  if (!active) return;
+  active.alive = false;
+  clearInterval(active.timer);
+  clearTimeout(active.completionTimer);
+  active.view?.destroy();
+  active = null;
 }
+
+function selectLevels() {
+  leaveLevel();
+  showLevelSelect(root, levels, progress, startLevel, () => {
+    toggleSound();
+    selectLevels();
+  });
+  window.scrollTo(0, 0);
+}
+
+function toggleSound() {
+  progress.setSound(!progress.data.sound);
+  sound.setEnabled(progress.data.sound);
+  sound.play('ui');
+  active?.view.sound(progress.data.sound);
+  active?.view.storage(progress.available);
+}
+
+async function startLevel(id) {
+  const index = levels.findIndex(level => level.id === id);
+  if (index < 0 || !designMode && !progress.unlocked(id)) return;
+  leaveLevel();
+  if (!designMode) sound.play('ui');
+  const level = levels[index];
+  const run = { alive: true, ready: false };
+  active = run;
+  try {
+    const session = new GameSession(level);
+    run.session = session;
+    const restart = () => {
+      if (!run.ready || !run.alive) return;
+      clearTimeout(run.completionTimer);
+      session.restart();
+      scene.reset(session.objects);
+      view.scene.inert = false;
+      view.update(session);
+      sound.play('ui');
+    };
+    const view = createGameView(root, level, restart, () => {
+      if (designMode || !run.ready) return;
+      const object = session.useHint();
+      if (!object) return;
+      scene.hint(object);
+      view.update(session);
+      view.announceHint(session);
+      sound.play('ui');
+    }, {
+      select: selectLevels, pause: () => pauseGame(), resume: () => {
+        if (!session.resume()) return;
+        view.resume();
+        view.scene.inert = false;
+        view.update(session);
+        sound.play('ui');
+      }, next: () => {
+        if (session.complete && index + 1 < levels.length) startLevel(levels[index + 1].id);
+      }, toggleSound,
+    });
+    run.view = view;
+    view.sound(progress.data.sound);
+    view.storage(progress.available);
+    const scene = createScene(view.scene, { ...level, objects: session.objects }, objectId => {
+      if (!run.ready || designMode || !session.find(objectId)) return false;
+      view.update(session, objectId);
+      sound.play('found');
+      if (session.complete) {
+        view.scene.inert = true;
+        progress.complete(id, { score: session.score, elapsedMs: session.elapsedMs });
+        view.storage(progress.available);
+        sound.play('complete');
+        run.completionTimer = setTimeout(() => {
+          if (run.alive) view.complete(session, { isLast: index === levels.length - 1 });
+        }, 650);
+      }
+      return true;
+    }, () => {
+      if (!run.ready || designMode || !session.miss()) return false;
+      view.update(session);
+      sound.play('wrong');
+      return true;
+    });
+    window.scrollTo(0, 0);
+    await scene.ready;
+    if (!run.alive) return;
+    if (designMode) {
+      const { attachLevelDesigner } = await import('./dev/level-designer.js');
+      if (!run.alive) return;
+      attachLevelDesigner(view.scene);
+    }
+    session.restart({ reroll: false });
+    run.ready = true;
+    view.setReady(designMode);
+    view.update(session);
+    if (!designMode) {
+      run.timer = setInterval(() => { if (session.playing) view.tick(session); }, 250);
+      if (document.hidden) pauseGame();
+    }
+  } catch (error) {
+    if (!run.alive) return;
+    if (run.view) run.view.setError();
+    else {
+      root.innerHTML = '<main><h1>Oda hazırlanamadı</h1><p>Level verisini kontrol edin veya odalara dönün.</p><button type="button" class="primary-button">Odalara dön</button></main>';
+      root.querySelector('button').addEventListener('click', selectLevels);
+    }
+    console.error('Level could not be loaded:', error);
+  }
+}
+
+function pauseGame() {
+  if (designMode || !active?.ready || !active.session.pause()) return;
+  active.view.scene.inert = true;
+  active.view.scene.querySelectorAll('.hint-ring,.feedback').forEach(element => element.remove());
+  active.view.update(active.session);
+  active.view.pause();
+}
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
+window.addEventListener('pagehide', pauseGame);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && active?.session.playing) { event.preventDefault(); pauseGame(); }
+});
+
+if (designMode) startLevel(levels.find(level => level.id === query.get('level'))?.id || levels[0].id);
+else selectLevels();

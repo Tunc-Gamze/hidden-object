@@ -3,7 +3,7 @@ import { formatTime } from '../game/session.js';
 
 const searchIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>';
 
-export function createGameView(root, level, onRestart, onHint) {
+export function createGameView(root, level, onRestart, onHint, actions = {}) {
   root.innerHTML = `
     <header class="site-header"><a class="brand" href="/" aria-label="Saklı Köşe, başa dön"><span class="brand-icon">${searchIcon}</span>Saklı Köşe<span class="brand-dot">.</span></a><span class="edition">KÜÇÜK BİR KEŞİF MOLASI</span><span class="demo-badge">Oynanabilir demo</span></header>
     <main>
@@ -18,6 +18,20 @@ export function createGameView(root, level, onRestart, onHint) {
 
   const find = selector => root.querySelector(selector);
   const dialog = find('#completion');
+  find('.demo-badge').textContent = 'V1 · 6 oda';
+  find('main').insertAdjacentHTML('afterbegin', `<nav class="game-nav" aria-label="Oyun menüsü"><button type="button" class="level-menu">← Odalar</button><button type="button" class="pause-button" disabled>Duraklat Ⅱ</button></nav><p class="storage-note" role="status" hidden></p>`);
+  dialog.querySelector('.completion-content').insertAdjacentHTML('beforeend', `<button type="button" class="next-level primary-button">Sonraki Level →</button><button type="button" class="select-level secondary-button">Level Seçimi</button><p class="journey-complete" hidden>Altı odanın bütün sırlarını keşfettin. Tebrikler!</p>`);
+  root.insertAdjacentHTML('beforeend', `<dialog id="pause-dialog" aria-labelledby="pause-title"><div class="completion-content"><p class="eyebrow">KÜÇÜK BİR MOLA</p><h2 id="pause-title">Oyun Duraklatıldı</h2><p>Süre durdu. Hazır olduğunda devam et.</p><div class="pause-actions"><button type="button" class="resume primary-button">Devam Et</button><button type="button" class="restart secondary-button">Yeniden Başlat</button><button type="button" class="pause-select secondary-button">Level Seçimi</button><button type="button" class="sound-toggle secondary-button" aria-pressed="false">Ses</button></div></div></dialog>`);
+  const pauseDialog = find('#pause-dialog');
+  find('.level-menu').addEventListener('click', () => actions.select?.());
+  find('.pause-button').addEventListener('click', () => actions.pause?.());
+  find('.resume').addEventListener('click', () => actions.resume?.());
+  find('.restart').addEventListener('click', () => { pauseDialog.close(); onRestart(); });
+  find('.pause-select').addEventListener('click', () => actions.select?.());
+  find('.select-level').addEventListener('click', () => actions.select?.());
+  find('.next-level').addEventListener('click', () => actions.next?.());
+  find('.sound-toggle').addEventListener('click', () => actions.toggleSound?.());
+  pauseDialog.addEventListener('cancel', event => { event.preventDefault(); actions.resume?.(); });
   let ready = false;
   let designMode = false;
   find('.hint-button').addEventListener('click', onHint);
@@ -36,14 +50,16 @@ export function createGameView(root, level, onRestart, onHint) {
       find('#scene').inert = false;
       find('#scene').setAttribute('aria-busy', 'false');
       find('#scene-status').textContent = `Odaya göz gezdir, ${level.objects.length} nesneyi keşfet.`;
+      find('.pause-button').disabled = isDesignMode;
     },
-    setError() { find('#scene-status').textContent = 'Oda yüklenemedi. Sayfayı yenileyerek tekrar dene.'; },
+    setError() { find('#scene-status').textContent = 'Oda yüklenemedi. Odalar menüsünden tekrar deneyin.'; },
     tick(session) { find('#timer').textContent = formatTime(session.elapsedMs); },
     update(session, foundId) {
       find('#remaining').textContent = session.remaining;
       find('#score').textContent = session.score;
       find('.hint-button').textContent = `İpucu (${session.remainingHints})`;
-      find('.hint-button').disabled = !ready || designMode || session.complete || session.remainingHints === 0;
+      find('.hint-button').disabled = !ready || designMode || !session.playing || session.remainingHints === 0;
+      find('.pause-button').disabled = !ready || designMode || !session.playing;
       find('.hint-button').title = `Bir nesnenin yerini vurgular. −${session.rules.score.hintPenalty} puan`;
       find('#found-count').textContent = `${session.found.size} / ${level.objects.length}`;
       find('#progress-fill').style.width = `${session.found.size / level.objects.length * 100}%`;
@@ -57,16 +73,29 @@ export function createGameView(root, level, onRestart, onHint) {
       find('#announcement').textContent = foundId ? `${level.objects.find(object => object.id === foundId).name} bulundu. ${session.remaining} nesne kaldı.` : '';
       this.tick(session);
     },
-    complete(session) {
+    complete(session, { isLast = false } = {}) {
       find('#result-found').textContent = `${session.found.size} / ${level.objects.length}`;
       find('#result-mistakes').textContent = session.mistakes;
       find('#result-time').textContent = formatTime(session.elapsedMs);
       find('#result-hints').textContent = session.usedHints;
       find('#result-score').textContent = session.score;
+      find('.next-level').hidden = isLast;
+      find('.journey-complete').hidden = !isLast;
       dialog.showModal();
     },
     announceHint(session) {
       find('#announcement').textContent = `Bir nesnenin konumu vurgulandı. ${session.remainingHints} ipucu kaldı. Skor: ${session.score}.`;
     },
+    pause() { if (!pauseDialog.open) pauseDialog.showModal(); },
+    resume() { pauseDialog.close(); },
+    sound(enabled) {
+      find('.sound-toggle').textContent = `Ses: ${enabled ? 'Açık' : 'Kapalı'}`;
+      find('.sound-toggle').setAttribute('aria-pressed', String(enabled));
+    },
+    storage(available) {
+      find('.storage-note').hidden = available;
+      find('.storage-note').textContent = 'Tarayıcı kaydı kullanılamıyor. İlerleme yalnızca bu oturumda korunur.';
+    },
+    destroy() { dialog.close(); pauseDialog.close(); },
   };
 }
