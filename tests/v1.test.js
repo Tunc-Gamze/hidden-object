@@ -16,9 +16,9 @@ function seeded(seed) {
   return () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
 }
 
-test('all six rooms have valid assets, solve safely and randomize through 100 replays', async () => {
-  assert.equal(levels.length, 6);
-  assert.equal(new Set(levels.map(level => level.id)).size, 6);
+test('all twelve rooms have valid assets, solve safely and randomize through 100 replays', async () => {
+  assert.equal(levels.length, 12);
+  assert.equal(new Set(levels.map(level => level.id)).size, 12);
   for (const level of levels) {
     assert.match(await readFile(new URL(`..${level.scene.image}`, import.meta.url), 'utf8'), /<svg/);
     const random = seeded(482);
@@ -77,7 +77,7 @@ test('pause freezes time and all input, resume excludes pause time and restart r
   assert.equal(game.score, 1000);
 });
 
-test('progress unlocks in order, survives reload, saves best result and never unlocks level 7', () => {
+test('progress unlocks in order, survives reload, saves best result and never unlocks level 13', () => {
   const storage = memoryStorage();
   let progress = new ProgressStore(levels, storage);
   assert.equal(progress.data.highestUnlocked, 1);
@@ -90,13 +90,13 @@ test('progress unlocks in order, survives reload, saves best result and never un
     progress.complete(level.id, { score: 1400, elapsedMs: 8000 });
     progress = new ProgressStore(levels, storage);
     assert.deepEqual(progress.data.best[level.id], { score: 1400, elapsedMs: 8000 });
-    assert.equal(progress.data.highestUnlocked, Math.min(6, index + 2));
+    assert.equal(progress.data.highestUnlocked, Math.min(12, index + 2));
   }
   progress.setSound(false);
   progress = new ProgressStore(levels, storage);
   assert.equal(progress.data.sound, false);
-  assert.equal(progress.data.completed.length, 6);
-  assert.equal(progress.unlocked('level-7'), false);
+  assert.equal(progress.data.completed.length, 12);
+  assert.equal(progress.unlocked('level-13'), false);
 });
 
 test('corrupt, unsupported or unavailable saves do not break play', () => {
@@ -118,11 +118,12 @@ test('audio is optional when Web Audio is unavailable', () => {
   for (const cue of ['found', 'wrong', 'complete', 'ui']) assert.doesNotThrow(() => player.play(cue));
   player.setEnabled(false);
   assert.doesNotThrow(() => player.play('found'));
+  assert.doesNotThrow(() => player.suspend());
 });
 
 // Theme/data regressions: catch silent label omissions and accidental shared catalogs.
 test('themed pools have bilingual names, mostly unique targets and progressive scale', () => {
-  assert.equal(new Set(levels.map(level => level.theme)).size, 6);
+  assert.equal(new Set(levels.map(level => level.theme)).size, 12);
   for (const [index, level] of levels.entries()) {
     assert.equal(level.targetCount, level.objects.length);
     assert.deepEqual(level.targetPool, level.objects.map(object => object.id));
@@ -142,7 +143,7 @@ test('themed pools have bilingual names, mostly unique targets and progressive s
 });
 
 test('new room positions use authored support zones and retain old save identifiers', () => {
-  assert.deepEqual(levels.map(level => level.id), ['reading-room','kitchen','greenhouse','atelier','attic','archive']);
+  assert.deepEqual(levels.map(level => level.id), ['reading-room','kitchen','greenhouse','atelier','attic','archive','pirate-cabin','winter-lodge','pharaoh-tomb','sunken-ship','toy-workshop','observatory']);
   for (const level of levels.slice(1)) {
     assert.ok(new Set(level.spawnZones.map(zone => zone.surface)).size >= 6);
     for (const object of level.objects) {

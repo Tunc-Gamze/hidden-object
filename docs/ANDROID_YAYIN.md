@@ -1,0 +1,76 @@
+# Android sürümü: derleme, imzalama ve test
+
+Saklı Köşe bir web oyunu (JS + SVG). Android uygulaması **Capacitor 8** ile WebView içinde çalışır. Oyun kodu `src/` altında; `android/` klasörü Capacitor'ın ürettiği yerel projedir.
+
+| Ayar | Değer | Neden |
+| --- | --- | --- |
+| applicationId | `com.tuncgames.saklikose` | Yayından sonra değiştirilemez |
+| versionCode / versionName | 1 / 1.0.0 | Her yüklemede versionCode artmalı (`android/app/build.gradle`) |
+| compileSdk / targetSdk | 36 / 36 | Google Play 31 Ağustos 2026'dan beri yeni uygulama ve güncellemelerde API 36 (Android 16) istiyor |
+| minSdk | 24 (Android 7.0) | Capacitor 8'in alt sınırı. Aktif Android cihazların neredeyse tamamını kapsar |
+| Ekran yönü | Dikey (portrait) kilitli | Arayüz telefonda dikey düzene göre tasarlanmış (sahne + eşya listesi aynı ekranda) |
+| İzinler | Yok | INTERNET izni `tools:node="remove"` ile kaldırıldı. Oyun tamamen çevrimdışı |
+| R8 / kaynak küçültme | Açık (release) | APK 4,9 MB → 1,4 MB |
+| Native kütüphane (.so) | Yok | 16 KB sayfa boyutu şartı (1 Şubat 2027) otomatik karşılanıyor |
+
+## Komutlar
+
+```bash
+npm install
+npm test                       # oyun mantığı testleri (12 oda)
+npm run cap:sync               # www/ üretir (src/dev hariç) ve android/ içine kopyalar
+cd android
+./gradlew assembleDebug        # debug APK: app/build/outputs/apk/debug/app-debug.apk
+./gradlew bundleRelease        # release AAB: app/build/outputs/bundle/release/app-release.aab
+```
+
+Android Studio ile: `npx cap open android`, ardından **Build → Generate Signed App Bundle**.
+
+Oyun içeriği değişince önce `npm run cap:sync`, sonra derleme. Oda arka planları `npm run generate:rooms`, ikon ve splash kaynakları `node scripts/generate-brand-assets.mjs && npx capacitor-assets generate --android --assetPath resources` ile yeniden üretilir. Bu son adımdan sonra `android/app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml` içindeki `inset` satırlarını kaldırın. Araç bu satırları geri ekliyor ve ikon küçülüyor.
+
+## Upload key (yükleme anahtarı): bir kez yapılır
+
+Şifreleri siz belirleyin. Hiçbir yere yazmayın, sadece parola yöneticisine kaydedin. Komut şifreleri etkileşimli olarak sorar (PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.android-keys\sakli-kose"
+& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v `
+  -keystore "$env:USERPROFILE\.android-keys\sakli-kose\upload-keystore.jks" `
+  -alias upload -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Ardından `%USERPROFILE%\.android-keys\sakli-kose\key.properties` dosyasını oluşturun (repo **dışında**):
+
+```properties
+storeFile=C:/Users/<kullanıcı>/.android-keys/sakli-kose/upload-keystore.jks
+storePassword=<keystore şifresi>
+keyAlias=upload
+keyPassword=<anahtar şifresi>
+```
+
+Gradle bu dosyayı otomatik bulur. Başka bir yerde tutmak isterseniz `SAKLI_KOSE_KEY_PROPERTIES` ortam değişkenini veya `-PsakliKoseKeyProperties=<yol>` parametresini kullanın. Dosya yoksa release build **debug anahtarıyla** imzalanır ve uyarı verir. Bu çıktı yalnızca emülatör testi içindir, Play onu reddeder. `.gitignore` dosyası `*.jks`, `*.keystore`, `key.properties`, `*.aab` ve `*.apk` dosyalarını dışarıda tutar.
+
+**Play App Signing:** Play Console, uygulamayı kullanıcılara Google'ın sakladığı *uygulama imzalama anahtarı* ile imzalar. Sizin anahtarınız sadece yüklemeyi doğrulayan *upload key* olur. Upload key kaybolursa veya çalınırsa Play Console destek üzerinden sıfırlatılabilir; anahtarı kendiniz tutsaydınız uygulamayı bir daha güncelleyemezdiniz. Yine de `upload-keystore.jks` dosyasını ve şifrelerini en az iki ayrı yere yedekleyin (ör. şifreli bir USB bellek ve parola yöneticisi). Diğer 3 oyun için ayrı keystore oluşturun.
+
+## Emülatör test sonuçları (Pixel 6 AVD, Android 16 / API 36, 11.11.2026)
+
+Hem debug APK hem de release AAB'den bundletool ile üretilen APK seti test edildi. Release build debuggable değildi; dokunuşlar `adb input tap` ile erişilebilirlik ağacından yapıldı.
+
+| Senaryo | Debug | Release (AAB) | Not |
+| --- | --- | --- | --- |
+| İlk açılış (soğuk) | Geçti | Geçti | ~2–3,5 sn. Splash: krem zemin + ikon, durum çubuğu ve çentiğe taşma yok |
+| Tam oyun turu (Level 1, 8/8) | Geçti | Geçti | Skor 1450 (1 ipucu) / 1500. Tamamlama ekranı doğru |
+| Yanlış dokunuş | Geçti | — | −20 puan |
+| İpucu | Geçti | — | −50 puan, hak 3 → 2 |
+| Sonraki level | Geçti | Geçti | Level 2 açıldı |
+| Geri tuşu: oyunda | Geçti | Geçti | Duraklatır, tekrar basınca devam eder. Duraklamada süre durur |
+| Geri tuşu: oda listesinde | Geçti | Geçti | Uygulamadan çıkar |
+| Geri tuşu: gizlilik penceresinde | Geçti | — | Sadece pencereyi kapatır |
+| Ana ekrana alıp dönme | Geçti | Geçti | Otomatik duraklatır, otomatik devam etmez. Ses askıya alınır |
+| Ekran kilidi | Geçti | Geçti | Duraklatır |
+| Gelen arama (cevaplanınca) | — | Geçti | Arama ekranı öne gelince duraklatır |
+| Gelen arama (sadece bildirim) | Geçti* | — | *Android 10+ aramayı bildirim kartı olarak gösterir. Uygulama ön planda kalır, oyun sürer. Süre skoru etkilemediği için sorun değil |
+| Kapat/aç, kayıt korunuyor | Geçti | Geçti | force-stop sonrası ilerleme, en iyi skor ve ses ayarı korunuyor |
+| Ses açık/kapalı | Geçti | — | Tercih kaydediliyor |
+| logcat: crash / ANR | 0 | 0 | Yalnızca WebView'in zararsız ilk açılış önbellek mesajları ve Capacitor'ın debug köprü logları (release'de kapalı) |
+| Birim testleri (`npm test`) | 20/20 | | 12 odanın her biri 100 rastgele yerleşimde çakışmasız |

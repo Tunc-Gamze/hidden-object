@@ -23,7 +23,7 @@ export class ProgressStore {
       if (raw?.version !== 1) return;
       this.data.sound = typeof raw.sound === 'boolean' ? raw.sound : true;
       const completed = new Set(Array.isArray(raw.completed) ? raw.completed : []);
-      // Restore only a coherent sequence of known levels, never unlock a seventh.
+      // Restore only a coherent sequence of known levels, never unlock past the last level.
       for (const level of levels) {
         if (!completed.has(level.id)) break;
         this.data.completed.push(level.id);

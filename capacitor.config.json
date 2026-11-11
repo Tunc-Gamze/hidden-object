@@ -1,0 +1,16 @@
+{
+  "appId": "com.tuncgames.saklikose",
+  "appName": "Saklı Köşe",
+  "webDir": "www",
+  "loggingBehavior": "debug",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "style": "LIGHT"
+    }
+  }
+}

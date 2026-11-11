@@ -1,4 +1,5 @@
 // Original compact illustrations; shared by the scene and bilingual target list.
+import { expansionDrawings } from './expansion-sprites.js';
 const outline = 'stroke="#514b50" stroke-width="3" stroke-linejoin="round"';
 export const themedDrawings = {
  crystal: '<path d="m50 5 25 21-8 44-30 5-15-42Z" fill="#a18fc7"/><path d="m50 5 5 31 20-10M55 36 67 70M55 36 37 75 32 33Z" fill="#cdc0df"/>',
@@ -50,4 +51,7 @@ export const themedDrawings = {
  musicKey: '<path d="M49 45V8h28v26H58v40H39V55H19V38h21v7Z" fill="#b49c72"/><circle cx="66" cy="21" r="4" fill="#68766f"/>',
  map: '<path d="m7 16 27-9 32 10 27-8v60l-27 9-32-10-27 8Z" fill="#c0b18d"/><path d="M34 7v61M66 17v61m-47-35 26-14 31 29" fill="none" stroke="#8b8b72"/><path d="m70 51 12 12m0-12L70 63" stroke="#986e61" stroke-width="4"/>',
 };
-export function themedSprite(name) { return themedDrawings[name] ? `<g ${outline}>${themedDrawings[name]}</g>` : null; }
+export function themedSprite(name) {
+  const drawing = themedDrawings[name] ?? expansionDrawings[name];
+  return drawing ? `<g ${outline}>${drawing}</g>` : null;
+}

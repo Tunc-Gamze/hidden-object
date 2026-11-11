@@ -13,7 +13,7 @@ function desk(x,y,w,h=190,color='#896b60') {return group(x,y,ellipse(w/2,h,w*.58
 function frame(x,y,w,h,content) {return group(x,y,rect(0,0,w,h,'#a78e6b',5)+rect(9,9,w-18,h-18,'#4f5557',3)+content);}
 function rug(x,y,w,h,color='#92757b'){return ellipse(x,y,w/2,h/2,'#463b4030')+ellipse(x,y-4,w/2-5,h/2-5,color)+`<ellipse cx="${x}" cy="${y-4}" rx="${w/2-20}" ry="${h/2-16}" fill="none" stroke="#c4aa8c" stroke-width="4" stroke-dasharray="9 5"/>`;}
 function arch(x,y,w,h){return path(`M${x} ${y+h}V${y+w/2}Q${x+w/2} ${y-w/2} ${x+w} ${y+w/2}V${y+h}Z`,'#59667b','#9a8991',12)+path(`M${x+w/2} ${y+6}V${y+h}M${x} ${y+h*.55}H${x+w}`,'none','#a39a9f',8);}
-const palettes={wizard:['#75687e','#343c58','#7b6a78'],alchemy:['#939b87','#596d69','#817969'],victorian:['#776b76','#49404f','#74626a'],spaceship:['#80939f','#3c5668','#667c8a'],collector:['#8a8272','#414e55','#76695d']};
+const palettes={wizard:['#75687e','#343c58','#7b6a78'],alchemy:['#939b87','#596d69','#817969'],victorian:['#776b76','#49404f','#74626a'],spaceship:['#80939f','#3c5668','#667c8a'],collector:['#8a8272','#414e55','#76695d'],pirate:['#8a6a50','#3e3430','#6d5443'],winter:['#9a7f66','#4a3c36','#a8957e'],egypt:['#c8a874','#6d5236','#b39468'],underwater:['#4f8aa0','#173a52','#b8a47c'],toyshop:['#c9a7a0','#5d4a5a','#9b7f6a'],observatory:['#3a4a6e','#141c32','#5a5462']};
 function base(d){const [wall,dark,floor]=palettes[d.theme]; return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="960" viewBox="0 0 1200 960"><defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="${wall}"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="${floor}"/><stop offset="1" stop-color="${dark}"/></linearGradient><radialGradient id="light"><stop stop-color="#f5ddae" stop-opacity=".24"/><stop offset="1" stop-color="#f5ddae" stop-opacity="0"/></radialGradient><pattern id="wallpaper" width="50" height="65" patternUnits="userSpaceOnUse"><path d="M25 4Q6 20 25 40Q44 20 25 4M25 40v21" fill="none" stroke="#d4be9a" opacity=".14"/></pattern></defs><rect width="1200" height="960" fill="url(#wall)"/><path d="M0 650 1200 600V960H0Z" fill="url(#floor)"/><path d="M0 650 1200 600M0 710l1200-39M0 800l1200-29M0 900l1200-9M160 643 30 960M450 632 400 960M750 618 820 960M1030 607 1190 960" stroke="#d0bfa1" stroke-width="2" opacity=".18"/><path d="M0 0 55 40v610L0 700ZM1200 0l-40 40v560l40 72Z" fill="#272c3629"/>`;}
 function wizard(){return arch(334,48,430,250)+Array.from({length:17},(_,i)=>ellipse(357+i*22,85+(i*37)%125,2,2,'#e2d5b8')).join('')+
 // Crescent and star-chart, tall asymmetric book cabinet, telescope, desk and trunks.
@@ -70,7 +70,67 @@ desk(349,581,490,191,'#8a7b68')+path('M335 581 409 497H824L852 581Z','#a09177')+
 chest(976,620,177,137)+chest(70,789,181,114)+chest(646,789,201,123)+rug(466,837,348,168,'#927c74')+
 frame(868,44,85,142,ellipse(41,62,24,34,'#b1a184'))+plant(1163,895,.7)+plant(21,653,.7)+
 path('M317 647 283 718h70ZM297 718v38M338 718v38','#aba48b')+ellipse(610,426,490,365,'url(#light)');}
-const compositions={wizard,alchemy,victorian,spaceship,collector};
+// Levels 7–12. Same surface grid as the earlier rooms, distinct set pieces per theme.
+const stars=(n,x,y,w,h,c='#e6e2cf')=>Array.from({length:n},(_,i)=>ellipse(x+(i*97)%w,y+(i*53)%h,2,2,c)).join('');
+const shelf=(x,y,w,c='#a07f58')=>rect(x,y,w,16,c,3)+path(`M${x+14} ${y+16}l10 22M${x+w-14} ${y+16}l-10 22`,'none','#5b4636',5);
+const faint=(svg,opacity)=>`<g opacity="${opacity}">${svg}</g>`;
+function pirate(){return Array.from({length:20},(_,i)=>path(`M${i*62} 0V630`,'none','#2c241f',3)).join('')+
+// Captain's cabin: portholes, hanging lantern, ship wheel, chart table, barrel and sea chests.
+[156,744].map(x=>ellipse(x,130,80,80,'#6b5440')+ellipse(x,130,62,62,'#3b6f8a')+path(`M${x-60} 146q30-14 60 0t60 0`,'none','#b7d3dc',3)+path(`M${x} 70V190M${x-62} 130H${x+62}`,'none','#8f7552',6)).join('')+
+shelf(60,232,200)+shelf(650,214,190)+shelf(330,300,220)+books(345,298,7)+path('M600 0v52','none','#6d5a44',3)+group(600,52,path('M-18 0h36l-4 46h-28Z','#e7c46e','#6d5a44',3))+
+group(1032,160,`<circle r="78" fill="none" stroke="#8a6440" stroke-width="14"/><circle r="22" fill="#b88b52"/>`+path('M0-104V104M-104 0H104M-74-74 74 74M74-74-74 74','none','#8a6440',10))+shelf(940,318,190)+
+group(80,480,path('M10 0h130q16 90 0 180H10Q-6 90 10 0Z','#8a6440')+path('M2 40h146M0 140h150','none','#56483a',8))+
+desk(349,581,490,191,'#6f4f3a')+path('M335 581 409 497H824L852 581Z','#86624a')+path('M450 512h270l-12 46H438Z','#d9c79a','#8b6b4f',2)+path('M470 530q60-16 120 4t100-6','none','#8b6b4f',2)+
+path('M870 360q150 120 320 0','none','#c9b58c',8)+path('M870 360l-20-40M1190 360l10-40','none','#6d5a44',4)+
+chest(976,620,177,137)+chest(70,789,181,114)+chest(646,789,201,123)+rug(466,837,348,168,'#7a4f45')+ellipse(610,426,490,365,'url(#light)');}
+function winter(){return Array.from({length:11},(_,i)=>path(`M0 ${30+i*58}H1200`,'none','#5a4535',6)).join('')+
+// Mountain lodge: snowy window, stone fireplace, armchair, table, woodbox and sled.
+arch(300,40,320,250)+stars(26,320,90,280,180,'#f4f4f0')+path('M330 290l50-90 50 90M450 290l60-120 60 120','#5d7a63','none')+rect(290,268,340,18,'#c9b08a',4)+
+rect(640,250,320,330,'#8c8478',10)+rect(690,330,220,250,'#3a3432',60)+path('M730 560q-10-60 40-70-10 40 30 70M800 560q-20-80 30-100 0 50 40 100','#d9813f','none')+rect(620,236,360,22,'#a0805e',4)+
+shelf(60,222,200,'#a0805e')+shelf(940,340,200,'#a0805e')+books(80,220,8)+path('M1000 60v240M1060 60v240','none','#c9b08a',10)+
+path('M70 600V420q90-60 190 0v180l-14 120h-30l-6-80h-90l-6 80h-30Z','#8b5a4c')+path('M64 520q100-30 202 0v60H64Z','#a8746a')+
+desk(349,581,490,191,'#7a5a44')+path('M335 581 409 497H824L852 581Z','#91705a')+
+group(976,620,rect(0,0,177,137,'#6f5443',6)+Array.from({length:6},(_,i)=>ellipse(30+(i%3)*58,30+Math.floor(i/3)*60,26,24,'#a0805e')).join(''))+
+chest(646,772,190,120)+desk(86,756,147,102,'#7a5a44')+rug(451,812,421,170,'#9a5a52')+path('M840 880h220q30 0 30-30','none','#6a5446',8)+ellipse(600,420,500,380,'url(#light)');}
+function egypt(){return Array.from({length:11},(_,i)=>path(`M0 ${60+i*56}H1200`,'none','#8f7148',3)).join('')+Array.from({length:60},(_,i)=>path(`M${(i%10)*120+(Math.floor(i/10)%2)*60} ${60+Math.floor(i/10)*112}v56`,'none','#8f7148',3)).join('')+
+// Pharaoh tomb: hieroglyph band, columns, niches, painted wall, plinth and burial chests.
+Array.from({length:30},(_,i)=>group(20+i*40,14,i%3?path('M0 0h14v14H0Z','none','#3d5a7a',3):ellipse(7,7,7,7,'#3d5a7a'))).join('')+
+arch(58,45,198,216)+arch(640,28,208,206)+rect(58,244,198,20,'#9a7a4c')+rect(640,226,208,20,'#9a7a4c')+
+frame(292,60,295,229,path('M60 190V80l30-20 30 20v110M160 190V60h40v130','#c9a24f','#2d4f7c',3)+ellipse(230,80,20,20,'#b5463e'))+shelf(320,300,240,'#9a7a4c')+
+[900,1140].map(x=>rect(x,40,70,560,'#b39468',6)+path(`M${x-12} 40h94l-14 30H${x+2}Z`,'#6f9a7a')).join('')+shelf(940,318,190,'#9a7a4c')+
+rect(57,369,226,222,'#8f7148',9)+rect(69,509,205,17,'#c8a874')+jar(110,500,.9,'#c9a24f')+
+rect(349,520,490,80,'#8f7148',4)+path('M380 520q10-60 60-60h300q50 0 60 60Z','#c9a24f','#6d5236',3)+path('M460 470h260','none','#2d4f7c',6)+
+rect(976,560,177,90,'#a68a5e',6)+chest(70,789,181,114)+chest(646,789,201,123)+
+[0,1,2].map(i=>rect(300+i*40,770+i*40,300-i*80,40,'#b39468',2)).join('')+ellipse(610,426,490,365,'url(#light)');}
+function underwater(){return faint(Array.from({length:6},(_,i)=>path(`M${150+i*180} 0h60l-${120-i*10} 640h-40Z`,'#cfeaf0','none')).join(''),.08)+
+// Sunken ship: shafts of light, broken hull, mast, rocks, coral, seaweed and bubbles.
+path('M300 640 360 300q240-90 520 0l60 340Z','#5c4634')+Array.from({length:6},(_,i)=>path(`M${330+i*10} ${360+i*50}H${910-i*10}`,'none','#3c2e24',6)).join('')+
+path('M700 0v520','none','#5c4634',22)+path('M610 160h180','none','#5c4634',12)+
+[[150,250,110],[1030,330,100],[1060,630,120]].map(([x,y,r])=>ellipse(x,y,r,r*.45,'#41606e')+ellipse(x,y-10,r*.8,r*.3,'#5b7d88')).join('')+
+path('M60 520q60-90 110-10 40-60 80 10Z','#d96a6a','#a64b4b',3)+
+[80,260,880,1150].map((x,i)=>path(`M${x} 900q-30-80 0-160t0-160`,'none','#5f8f63',10+i%2*4)).join('')+
+chest(70,780,181,114)+group(670,690,path('M0 0h130q14 60 0 120H0q-14-60 0-120Z','#7a5a3e')+path('M-4 30h138M-4 90h138','none','#4a3a2c',6))+
+rug(466,837,348,168,'#c2ae84')+stars(40,40,40,1120,560,'#d7eef5')+ellipse(610,426,490,365,'url(#light)');}
+function toyshop(){return faint(Array.from({length:24},(_,i)=>rect(i*50,0,25,640,'#d9bdb6')).join(''),.35)+
+// Toy workshop: wall shelves, shop window, workbench, toy chest, train track and hanging mobile.
+shelf(50,212,220,'#b88b62')+shelf(320,290,240,'#b88b62')+shelf(940,322,210,'#b88b62')+
+arch(620,30,250,210)+rect(620,214,250,18,'#b88b62')+
+[[110,198,'#d4544a'],[170,198,'#4f8fb0'],[400,276,'#e8c35a'],[460,276,'#7aa86a'],[1000,308,'#d97a5a'],[1080,308,'#8a6f9e']].map(([x,y,c])=>rect(x-18,y-36,36,36,c,4)).join('')+
+path('M1000 0v80M960 80h80','none','#8a7f74',3)+[[960,120],[1040,110]].map(([x,y])=>path(`M${x} 80V${y}`,'none','#8a7f74',2)+ellipse(x,y+10,12,12,'#e8c35a')).join('')+
+rect(57,369,226,222,'#9b6f5a',9)+rect(69,509,205,17,'#d0a988')+
+desk(349,581,490,191,'#a5795a')+path('M335 581 409 497H824L852 581Z','#b88b62')+path('M460 540h40v-24h30v24h40','none','#6a5446',4)+ellipse(720,540,30,10,'#a8a29a')+
+chest(976,620,177,137)+group(70,780,rect(0,0,170,110,'#b88b62',4)+path('M0 0l170 110M170 0 0 110','none','#8a5a3a',5))+chest(646,772,190,120)+
+`<ellipse cx="466" cy="830" rx="190" ry="70" fill="none" stroke="#6a5446" stroke-width="10"/><ellipse cx="466" cy="830" rx="190" ry="70" fill="none" stroke="#c9b08a" stroke-width="4" stroke-dasharray="6 14"/>`+ellipse(610,426,490,365,'url(#light)');}
+function observatory(){return path('M0 0h1200v360Q600 -40 0 360Z','#0f1730')+stars(60,40,20,1120,300,'#f1e9c8')+path('M560 0h80l20 320h-120Z','#1b2a50','#5a6a8e',4)+
+// Old observatory: domed ceiling, opening slit, great telescope, star map, globe stand and desks.
+path('M0 360Q600 -40 1200 360','none','#8a7a5e',14)+shelf(60,232,200,'#8a7a5e')+shelf(330,300,220,'#8a7a5e')+shelf(640,214,200,'#8a7a5e')+books(345,298,7)+
+group(560,520,path('M0 0 300-260 340-220 40 40Z','#a88a5a','#5a4636',4)+ellipse(320,-240,30,46,'#7c95b0'))+path('M560 520l-60 120M600 540l40 100','none','#5a4636',10)+
+frame(80,60,190,150,stars(14,20,20,150,110,'#e8d79a')+path('M30 40l40 20 40-10 30 30','none','#e8d79a',2))+
+ellipse(1031,172,90,86,'#2f4a74')+path('M946 130q127 20 166 90M949 220q34-120 141-122','none','#d6b24f',4)+path('M931 60q-32 190 161 206','none','#af9870',9)+desk(944,319,176,230,'#6a5a4e')+
+rect(57,369,226,222,'#4a4054',9)+rect(69,509,205,17,'#8a7a5e')+books(78,425,9)+
+desk(349,581,490,191,'#6a5a4e')+path('M335 581 409 497H824L852 581Z','#7c6a5c')+path('M440 520h160l-10 30H430Z','#d6c89a')+
+chest(976,620,177,137)+chest(70,789,181,114)+chest(646,789,201,123)+rug(466,837,348,168,'#4e5a7a')+ellipse(610,426,490,365,'url(#light)');}
+const compositions={wizard,alchemy,victorian,spaceship,collector,pirate,winter,egypt,underwater,toyshop,observatory};
 for(const design of roomDesigns){
  let art=base(design)+compositions[design.theme]();
  // Small surrounding props add search texture. Keep the authored target center clear.
@@ -82,6 +142,7 @@ for(const design of roomDesigns){
    const py=y*960+41+(Math.floor(i/24))*6;
    const s=.38+(i%3)*.07;
    if(design.theme==='spaceship') art+=group(px,py,rect(-22,-45,44,45,['#8d9e9f','#9ca5a7','#81929c'][i%3],5)+rect(-15,-33,30,17,'#4d6c7d',2)+path('M-12-7H12','none','#bdd0b4',3),s);
+   else if(design.theme==='underwater') art+=group(px,py,i%2?ellipse(0,-12,26,14,'#56707a')+ellipse(-4,-16,16,7,'#6f8b94'):path('M0 0-22-20Q0-40 22-20Z','#d9b9a0'),s);
    else if(i%4===0) art+=books(px-17,py,3);
    else if(i%4===1) art+=jar(px,py,s,['#a89b88','#8e9d92','#a796a0'][i%3]);
    else if(i%4===2) art+=group(px,py,path('M-22-27H20L26 0H-26Z','#a89d86')+path('M-22-27 0-39 20-27M0-39V0','none','#796d60',2),s);
@@ -90,4 +151,4 @@ for(const design of roomDesigns){
  art+=`<path d="M0 0H1200V960H0Z" fill="none" stroke="#2e3440" stroke-opacity=".22" stroke-width="18"/></svg>`;
  await writeFile(new URL(`../assets/${design.id}.svg`,import.meta.url),art);
 }
-console.log('Five distinct authored room compositions generated.');
+console.log(`${roomDesigns.length} distinct authored room compositions generated.`);

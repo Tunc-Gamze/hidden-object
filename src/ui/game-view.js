@@ -18,9 +18,9 @@ export function createGameView(root, level, onRestart, onHint, actions = {}) {
 
   const find = selector => root.querySelector(selector);
   const dialog = find('#completion');
-  find('.demo-badge').textContent = 'V1 · 6 oda';
+  find('.demo-badge').textContent = 'V1 · 12 oda';
   find('main').insertAdjacentHTML('afterbegin', `<nav class="game-nav" aria-label="Oyun menüsü"><button type="button" class="level-menu">← Odalar</button><button type="button" class="pause-button" disabled>Duraklat Ⅱ</button></nav><p class="storage-note" role="status" hidden></p>`);
-  dialog.querySelector('.completion-content').insertAdjacentHTML('beforeend', `<button type="button" class="next-level primary-button">Sonraki Level →</button><button type="button" class="select-level secondary-button">Level Seçimi</button><p class="journey-complete" hidden>Altı odanın bütün sırlarını keşfettin. Tebrikler!</p>`);
+  dialog.querySelector('.completion-content').insertAdjacentHTML('beforeend', `<button type="button" class="next-level primary-button">Sonraki Level →</button><button type="button" class="select-level secondary-button">Level Seçimi</button><p class="journey-complete" hidden>On iki odanın bütün sırlarını keşfettin. Tebrikler!</p>`);
   root.insertAdjacentHTML('beforeend', `<dialog id="pause-dialog" aria-labelledby="pause-title"><div class="completion-content"><p class="eyebrow">KÜÇÜK BİR MOLA</p><h2 id="pause-title">Oyun Duraklatıldı</h2><p>Süre durdu. Hazır olduğunda devam et.</p><div class="pause-actions"><button type="button" class="resume primary-button">Devam Et</button><button type="button" class="restart secondary-button">Yeniden Başlat</button><button type="button" class="pause-select secondary-button">Level Seçimi</button><button type="button" class="sound-toggle secondary-button" aria-pressed="false">Ses</button></div></div></dialog>`);
   const pauseDialog = find('#pause-dialog');
   find('.play-area').insertAdjacentHTML('beforeend', '<div class="found-toast" role="status" aria-live="polite" hidden></div>');

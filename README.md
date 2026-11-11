@@ -1,6 +1,6 @@
 # Saklı Köşe — Hidden Object V1
 
-A small, complete hidden-object game for desktop and mobile browsers. Explore six illustrated rooms, find the objects in your checklist, and unlock the next room. Replays use different, designer-approved hiding positions.
+A small, complete hidden-object game for desktop and mobile browsers. Explore twelve illustrated rooms, find the objects in your checklist, and unlock the next room. Replays use different, designer-approved hiding positions.
 
 Built on the existing JavaScript/SVG prototype: the original reading room, normalized coordinates, hint system, scoring rules, placement solver, and level-design tool are retained and extended. This is a **web project, not a Unity project**; no Unity Editor setup is required.
 
@@ -17,7 +17,7 @@ Built on the existing JavaScript/SVG prototype: the original reading room, norma
 
 Navigation is in Turkish. Every target has English and Turkish names in data, a bilingual checklist, and a brief nonblocking bilingual found notification. Scoring starts at **1000**, has a floor of **0**, and awards a single **500-point completion bonus**. Time does not affect score. There is no forced time limit in V1.
 
-## Six themed environments
+## Twelve themed environments
 
 | Level | Room | Targets | Hints | Challenge |
 | --- | --- | ---: | ---: | --- |
@@ -27,6 +27,14 @@ Navigation is in Turkish. Every target has English and Turkish names in data, a 
 | 4 | Perili Viktorya odası | 11 | 2 | Dikkatli |
 | 5 | Uzay gemisi | 12 | 2 | Zor |
 | 6 | Büyülü koleksiyoncunun odası | 12 | 1 | Usta |
+| 7 | Korsan gemisi kamarası | 12 | 2 | Usta |
+| 8 | Dağ kulübesi | 12 | 2 | Usta |
+| 9 | Firavun mezarı | 12 | 2 | Uzman |
+| 10 | Batık gemi | 12 | 1 | Uzman |
+| 11 | Oyuncakçı atölyesi | 12 | 1 | Efsane |
+| 12 | Eski gözlemevi | 12 | 1 | Efsane |
+
+Levels 7–12 are a second act: hints reset to 2 and shrink again, while clutter keeps rising and objects keep getting slightly smaller. Their targets are listed in `src/levels/room-designs.js`; sprites live in `src/ui/expansion-sprites.js`.
 
 Level 1 retains the furnished cozy study with enlarged introductory targets. The wizard room has an arched night window, lectern, desk and trunks; the laboratory has pipes, benches, vessels and a trolley; the Victorian room centers on a fireplace, mirror, upholstered seating and a grandfather clock; the spaceship uses a panoramic viewport, consoles, pilot seat and cargo; the collector room combines a large map, globe, display niches and curiosity table. These are separate authored compositions, not recolored shelf templates.
 
@@ -58,7 +66,7 @@ Stable internal IDs remain unchanged to preserve saved unlocks: kitchen → wiza
 | Duraklat or Escape while playing | Pause |
 | Devam Et or Escape in the pause panel | Resume |
 | Yeniden Başlat | Reset the current run and randomize positions |
-| Level Seçimi / Odalar | Return to the six-room selection screen |
+| Level Seçimi / Odalar | Return to the room selection screen |
 | Tab and Enter/Space | Navigate and activate buttons with a keyboard |
 | Ses: Açık / Kapalı | Change the saved sound preference |
 
@@ -135,6 +143,10 @@ scripts/
   generate-rooms.mjs         Reproducible source of the five new SVGs
 tests/                      Node regression and V1 tests
 ```
+
+## Android app (Google Play)
+
+The game ships to Android as a Capacitor 8 app (`android/`, package `com.tuncgames.saklikose`, target API 36, offline, no permissions). Build, signing and emulator test results: [docs/ANDROID_YAYIN.md](docs/ANDROID_YAYIN.md). Store texts, graphics, privacy policy and Play Console answers: [docs/store/](docs/store/). Publishing steps: [PLAY_CONSOLE_ADIMLARI.md](PLAY_CONSOLE_ADIMLARI.md). On Android the system back button pauses a level, closes dialogs and exits from the room list; leaving the app pauses the run and suspends audio.
 
 ## Run locally
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#31584B</color>
+    <color name="colorPrimaryDark">#1F3B34</color>
+    <color name="colorAccent">#DBB568</color>
+    <color name="game_paper">#F6F4ED</color>
+</resources>

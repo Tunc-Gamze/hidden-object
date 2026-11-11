@@ -12,6 +12,10 @@ export class SoundPlayer {
     this.enabled = enabled;
     if (!enabled) { try { void this.context?.suspend().catch(() => {}); } catch {} }
   }
+  /** Stops audio output while the app is in the background; the next cue resumes it. */
+  suspend() {
+    try { void this.context?.suspend().catch(() => {}); } catch {}
+  }
   play(name) {
     if (!this.enabled || !cues[name]) return;
     try {

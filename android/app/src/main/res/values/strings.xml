@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Saklı Köşe</string>
+    <string name="title_activity_main">Saklı Köşe</string>
+    <string name="package_name">com.tuncgames.saklikose</string>
+    <string name="custom_url_scheme">com.tuncgames.saklikose</string>
+</resources>

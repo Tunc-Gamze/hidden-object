@@ -69,7 +69,7 @@ async function startLevel(id) {
       view.announceHint(session);
       sound.play('ui');
     }, {
-      select: selectLevels, pause: () => pauseGame(), resume: () => {
+      select: selectLevels, pause: () => pauseGame(), resume: run.resume = () => {
         if (!session.resume()) return;
         view.resume();
         view.scene.inert = false;
@@ -137,8 +137,29 @@ function pauseGame() {
   active.view.pause();
 }
 
-document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
-window.addEventListener('pagehide', pauseGame);
+// Leaving the app/tab pauses the run and silences audio. Returning never auto-resumes.
+function goToBackground() {
+  pauseGame();
+  sound.suspend();
+}
+
+// System back: dialogs close first, a running level pauses, the room list exits the app.
+function handleBack() {
+  const open = selector => root.querySelector(selector)?.open;
+  if (open('#privacy-dialog')) { root.querySelector('#privacy-dialog').close(); return; }
+  if (!active) return 'exit';
+  if (open('#pause-dialog')) { active.resume?.(); return; }
+  if (open('#completion') || !active.ready || !active.session?.playing) { selectLevels(); return; }
+  pauseGame();
+}
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) goToBackground(); });
+window.addEventListener('pagehide', goToBackground);
+if (globalThis.androidBridge || globalThis.Capacitor?.isNativePlatform?.()) {
+  import('./platform/android.js')
+    .then(({ attachAndroid }) => attachAndroid({ onBackground: goToBackground, onBack: handleBack }))
+    .catch(error => console.error('Android integration unavailable:', error));
+}
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && active?.session.playing) { event.preventDefault(); pauseGame(); }
 });
