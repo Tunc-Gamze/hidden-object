@@ -23,3 +23,20 @@ export const readingRoom = {
     { id: 'star', possiblePositions: [{ x: .159, y: .278 }, { x: .773, y: .23 }, { x: .294, y: .562 }, { x: .19, y: .802 }], name: 'Yıldız', sprite: 'star', x: .159, y: .278, width: .047, height: .063, hit: { width: .07, height: .085 }, difficulty: 'easy', rotation: -12 },
   ],
 };
+
+// Bilingual labels are data, shared by checklist, accessibility and found feedback.
+const names = { key:['Key','Anahtar'], glasses:['Glasses','Gözlük'], book:['Book','Kitap'], cup:['Cup','Kupa'], clock:['Alarm Clock','Çalar Saat'], feather:['Feather','Tüy'], scissors:['Scissors','Makas'], star:['Star Ornament','Yıldız Süsü'] };
+for (const object of readingRoom.objects) {
+  [object.englishName, object.turkishName] = names[object.id];
+  object.name = object.turkishName;
+  object.category = 'study';
+  // Introductory targets are deliberately more legible than later room targets.
+  object.width = .116;
+  object.height = .14;
+}
+readingRoom.theme = 'cozy-study';
+readingRoom.targetPool = readingRoom.objects.map(object => object.id);
+readingRoom.targetCount = readingRoom.objects.length;
+readingRoom.clutterAmount = 18;
+readingRoom.objectScaleRange = [.116,.116];
+readingRoom.spawnZones = readingRoom.objects.flatMap(object => object.possiblePositions);

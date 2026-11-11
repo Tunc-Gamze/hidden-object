@@ -1,3 +1,4 @@
+import { themedSprite } from './themed-sprites.js';
 // Shared art makes the checklist a faithful visual reference for each target.
 const drawings = {
   leaf: '<path d="M17 65Q8 15 82 8Q94 60 17 65Z" fill="#739260" stroke="#425f40" stroke-width="3"/><path d="m13 74 56-52M29 59V38M43 46 44 27M29 58 54 58M43 46 68 44" fill="none" stroke="#425f40" stroke-width="3"/>',
@@ -15,6 +16,7 @@ const drawings = {
 };
 
 export function sprite(name) {
-  if (!drawings[name]) throw new Error(`Unknown sprite: ${name}`);
-  return `<svg viewBox="0 0 100 84" aria-hidden="true" focusable="false">${drawings[name]}</svg>`;
+  const drawing = themedSprite(name) || drawings[name];
+  if (!drawing) throw new Error(`Unknown sprite: ${name}`);
+  return `<svg viewBox="0 0 100 84" aria-hidden="true" focusable="false">${drawing}</svg>`;
 }

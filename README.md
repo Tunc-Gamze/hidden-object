@@ -15,20 +15,39 @@ Built on the existing JavaScript/SVG prototype: the original reading room, norma
 - Find every target to complete the level and unlock the next one.
 - The completion panel shows objects found, time, mistakes, hints used and score. Continue with **Sonraki Level**, replay with **Tekrar Oyna**, or return using **Level Seçimi**. Level 6 has no next-level action.
 
-The interface is in Turkish. Scoring starts at **1000**, has a floor of **0**, and awards a single **500-point completion bonus**. Time does not affect score. There is no forced time limit in V1.
+Navigation is in Turkish. Every target has English and Turkish names in data, a bilingual checklist, and a brief nonblocking bilingual found notification. Scoring starts at **1000**, has a floor of **0**, and awards a single **500-point completion bonus**. Time does not affect score. There is no forced time limit in V1.
 
-## Six rooms
+## Six themed environments
 
 | Level | Room | Targets | Hints | Challenge |
 | --- | --- | ---: | ---: | --- |
-| 1 | Okuma odası / Reading room | 8 | 3 | Original room and introductory search |
-| 2 | Kır mutfağı / Country kitchen | 9 | 3 | New target and shelf positions |
-| 3 | Kış bahçesi / Conservatory | 10 | 3 | More objects and safe alternatives |
-| 4 | Sanat atölyesi / Art studio | 11 | 2 | More visual clutter, fewer hints |
-| 5 | Tavan arası / Attic | 12 | 2 | Full target collection, denser shelves |
-| 6 | Merak dolabı / Curiosity cabinet | 12 | 1 | Densest scene and widest position pool |
+| 1 | Okuma odası | 8 | 3 | Rahat |
+| 2 | Büyücünün çalışma odası | 9 | 3 | Kolay |
+| 3 | Simyacının laboratuvarı | 10 | 3 | Orta |
+| 4 | Perili Viktorya odası | 11 | 2 | Dikkatli |
+| 5 | Uzay gemisi | 12 | 2 | Zor |
+| 6 | Büyülü koleksiyoncunun odası | 12 | 1 | Usta |
 
-All scene and object artwork is original SVG. The five new rooms share reusable illustration primitives with distinct palettes, framing and prop arrangements. Synthesized sound cues use Web Audio; there are no downloaded audio assets or external fonts.
+Level 1 retains the furnished cozy study with enlarged introductory targets. The wizard room has an arched night window, lectern, desk and trunks; the laboratory has pipes, benches, vessels and a trolley; the Victorian room centers on a fireplace, mirror, upholstered seating and a grandfather clock; the spaceship uses a panoramic viewport, consoles, pilot seat and cargo; the collector room combines a large map, globe, display niches and curiosity table. These are separate authored compositions, not recolored shelf templates.
+
+All artwork is original geometric SVG, with no downloaded assets. It is stylized prototype art, not production painted artwork. Background decorations are baked into one SVG per room, not hundreds of interactive elements. Web Audio cues are synthesized locally.
+
+### Target pools (English — Turkish)
+
+- **Level 1:** Key — Anahtar; Glasses — Gözlük; Book — Kitap; Cup — Kupa; Alarm Clock — Çalar Saat; Feather — Tüy; Scissors — Makas; Star Ornament — Yıldız Süsü.
+- **Level 2:** Crystal — Kristal; Potion — İksir; Quill — Tüy Kalem; Scroll — Parşömen; Magic Key — Büyülü Anahtar; Wand — Asa; Moon Charm — Ay Tılsımı; Grimoire — Büyü Kitabı; Ritual Bell — Ritüel Çanı.
+- **Level 3:** Flask — Deney Şişesi; Balance — Terazi; Herb — Şifalı Ot; Mortar — Havan; Tongs — Maşa; Specimen Jar — Numune Kavanozu; Lab Notes — Deney Defteri; Funnel — Huni; Hourglass — Kum Saati; Crystal — Kristal.
+- **Level 4:** Pocket Watch — Cep Saati; Old Key — Eski Anahtar; Candle — Mum; Porcelain Doll — Porselen Bebek; Photograph — Fotoğraf; Brooch — Broş; Hand Fan — Yelpaze; Hand Mirror — El Aynası; Music Box — Müzik Kutusu; Sealed Letter — Mühürlü Mektup; Scissors — Makas.
+- **Level 5:** Helmet — Kask; Energy Cell — Enerji Hücresi; Wrench — İngiliz Anahtarı; Data Chip — Veri Çipi; Robot Head — Robot Kafası; Tablet — Tablet; Copper Coil — Bakır Bobin; Scanner — Tarayıcı; Antenna — Anten; Space Glove — Uzay Eldiveni; Canister — Tüp; Satellite Model — Uydu Maketi.
+- **Level 6:** Compass — Pusula; Ancient Coin — Antik Sikke; Ceremonial Mask — Tören Maskesi; Crystal Skull — Kristal Kafatası; Telescope — Teleskop; Scarab — Bokböceği Tılsımı; Stone Idol — Taş İdol; Astrolabe — Usturlap; Elixir Vial — İksir Tüpü; Winding Key — Kurma Anahtarı; Treasure Map — Hazine Haritası; Hourglass — Kum Saati.
+
+Each room currently uses its whole authored pool (8–12 targets); random subset selection is not enabled. Most targets are unique to their room; a few related objects recur across themes.
+
+### Difficulty and safe surfaces
+
+Later rooms combine more decorations, progressively smaller (still visible) illustrations, similar materials/colors and fewer hints. All target hit areas remain at least 44px. This is authored difficulty, not a claim of player-tested calibration. The original study keeps its scene-specific positions; the other rooms use named surfaces such as desks, seats, sills, trunks and floor areas. Random placement selects these authored points only. Background art is below targets, so decoration cannot completely cover a target.
+
+Stable internal IDs remain unchanged to preserve saved unlocks: kitchen → wizard, greenhouse → alchemy, atelier → Victorian, attic → spaceship, archive → collector. These legacy IDs are not the visible themes.
 
 ## Controls and pause
 
@@ -99,12 +118,14 @@ src/
   levels/
     index.js                 Ordered six-level registry
     reading-room.js          Preserved Level 1 configuration
-    collection-rooms.js      Reusable definitions for Levels 2–6
+    collection-rooms.js      Adapts authored room data to the existing engine
+    room-designs.js          Themes, bilingual pools, surfaces and difficulty
   ui/
     level-select.js          Unlocks and best-results screen
     game-view.js             Checklist, stats and dialogs
     scene.js                 Artwork, hitboxes and effects
-    sprites.js               Shared target illustrations
+    sprites.js               Shared target illustration interface
+    themed-sprites.js        Original theme-specific target illustrations
     v1.css                   Selection, navigation and V1 layout
   styles.css                 Existing game layout and animation
   audio/sound.js             Optional synthesized effects
@@ -112,7 +133,7 @@ src/
 scripts/
   serve.mjs                  Local HTTP server and environment flag
   generate-rooms.mjs         Reproducible source of the five new SVGs
- tests/                      Node regression and V1 tests
+tests/                      Node regression and V1 tests
 ```
 
 ## Run locally
@@ -147,7 +168,7 @@ Click any scene point to see its percentage coordinates. Choose **Level verisi (
 
 ## Testing and QA
 
-**18 automated tests** cover the original mechanics plus:
+**20 automated tests** cover the original mechanics plus:
 
 - All six rooms can complete; every asset and target sprite exists.
 - 100 consecutive layouts per room, checked at 279, 294, 366, 720 and 1080px scene widths.
@@ -165,6 +186,10 @@ Before a mobile release, test on physical Android/iOS devices for finger accurac
 
 V1 supports mobile portrait browsers with responsive scenes, minimum 44px touch targets, scrollable pages and modal dialogs. Controls sit outside the scene. Mouse and touch use the same click path; reduced-motion preferences are respected. This is not an APK, IPA, Unity build, offline PWA or store release.
 
-Future work may include a mobile packaging/distribution decision, more varied scenes, localization, optional target-pool sampling and additional accessibility testing. V1 intentionally has no advertising, analytics, login, IAP, backend or cloud save.
+Future work may include mobile packaging/distribution, production artwork, optional target-pool sampling and additional accessibility testing. V1 intentionally has no advertising, analytics, login, IAP, backend or cloud save.
 
 `.gitignore` excludes dependencies, builds, caches, environment files and local backups. Only source, authored runtime assets and tests belong in Git.
+
+## ART ASSETS NEEDED
+
+For a production-quality hidden-object art direction: six hand-painted room backgrounds matching the authored themes; matching target sprites with consistent perspective, lighting and material treatment; richer theme-specific decorative props; and a final visual pass on every safe position. The current geometric SVGs are playable original prototype illustrations. Swapping artwork requires reviewing surface coordinates and contrast, not rewriting game rules. No Unity Editor steps are required.

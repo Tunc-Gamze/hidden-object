@@ -23,6 +23,15 @@ export function createGameView(root, level, onRestart, onHint, actions = {}) {
   dialog.querySelector('.completion-content').insertAdjacentHTML('beforeend', `<button type="button" class="next-level primary-button">Sonraki Level →</button><button type="button" class="select-level secondary-button">Level Seçimi</button><p class="journey-complete" hidden>Altı odanın bütün sırlarını keşfettin. Tebrikler!</p>`);
   root.insertAdjacentHTML('beforeend', `<dialog id="pause-dialog" aria-labelledby="pause-title"><div class="completion-content"><p class="eyebrow">KÜÇÜK BİR MOLA</p><h2 id="pause-title">Oyun Duraklatıldı</h2><p>Süre durdu. Hazır olduğunda devam et.</p><div class="pause-actions"><button type="button" class="resume primary-button">Devam Et</button><button type="button" class="restart secondary-button">Yeniden Başlat</button><button type="button" class="pause-select secondary-button">Level Seçimi</button><button type="button" class="sound-toggle secondary-button" aria-pressed="false">Ses</button></div></div></dialog>`);
   const pauseDialog = find('#pause-dialog');
+  find('.play-area').insertAdjacentHTML('beforeend', '<div class="found-toast" role="status" aria-live="polite" hidden></div>');
+  let toastTimer;
+  for (const object of level.objects) {
+    const label = find(`[data-list-id="${object.id}"] .item-name`);
+    label.textContent = object.englishName;
+    const translation = document.createElement('small');
+    translation.textContent = object.turkishName;
+    label.append(translation);
+  }
   find('.level-menu').addEventListener('click', () => actions.select?.());
   find('.pause-button').addEventListener('click', () => actions.pause?.());
   find('.resume').addEventListener('click', () => actions.resume?.());
@@ -55,6 +64,16 @@ export function createGameView(root, level, onRestart, onHint, actions = {}) {
     setError() { find('#scene-status').textContent = 'Oda yüklenemedi. Odalar menüsünden tekrar deneyin.'; },
     tick(session) { find('#timer').textContent = formatTime(session.elapsedMs); },
     update(session, foundId) {
+      if (foundId) {
+        const object = level.objects.find(object => object.id === foundId);
+        clearTimeout(toastTimer);
+        find('.found-toast').textContent = `✓ ${object.englishName} — ${object.turkishName}`;
+        find('.found-toast').hidden = false;
+        toastTimer = setTimeout(() => { find('.found-toast').hidden = true; }, 2400);
+      } else if (session.found.size === 0) {
+        clearTimeout(toastTimer);
+        find('.found-toast').hidden = true;
+      }
       find('#remaining').textContent = session.remaining;
       find('#score').textContent = session.score;
       find('.hint-button').textContent = `İpucu (${session.remainingHints})`;
@@ -96,6 +115,6 @@ export function createGameView(root, level, onRestart, onHint, actions = {}) {
       find('.storage-note').hidden = available;
       find('.storage-note').textContent = 'Tarayıcı kaydı kullanılamıyor. İlerleme yalnızca bu oturumda korunur.';
     },
-    destroy() { dialog.close(); pauseDialog.close(); },
+    destroy() { clearTimeout(toastTimer); dialog.close(); pauseDialog.close(); },
   };
 }

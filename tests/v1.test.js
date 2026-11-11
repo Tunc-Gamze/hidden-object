@@ -119,3 +119,36 @@ test('audio is optional when Web Audio is unavailable', () => {
   player.setEnabled(false);
   assert.doesNotThrow(() => player.play('found'));
 });
+
+// Theme/data regressions: catch silent label omissions and accidental shared catalogs.
+test('themed pools have bilingual names, mostly unique targets and progressive scale', () => {
+  assert.equal(new Set(levels.map(level => level.theme)).size, 6);
+  for (const [index, level] of levels.entries()) {
+    assert.equal(level.targetCount, level.objects.length);
+    assert.deepEqual(level.targetPool, level.objects.map(object => object.id));
+    for (const object of level.objects) {
+      assert.ok(object.englishName?.trim());
+      assert.ok(object.turkishName?.trim());
+      assert.equal(object.name, object.turkishName);
+      assert.ok(object.category);
+    }
+    if (index) {
+      assert.ok(level.clutterAmount > levels[index-1].clutterAmount);
+      assert.ok(level.objectScaleRange[1] < levels[index-1].objectScaleRange[1]);
+      const seen = new Set(levels.filter(other => other !== level).flatMap(other => other.targetPool));
+      assert.ok(level.targetPool.filter(id => !seen.has(id)).length > level.targetCount / 2);
+    }
+  }
+});
+
+test('new room positions use authored support zones and retain old save identifiers', () => {
+  assert.deepEqual(levels.map(level => level.id), ['reading-room','kitchen','greenhouse','atelier','attic','archive']);
+  for (const level of levels.slice(1)) {
+    assert.ok(new Set(level.spawnZones.map(zone => zone.surface)).size >= 6);
+    for (const object of level.objects) {
+      for (const position of object.possiblePositions) {
+        assert.ok(level.spawnZones.some(zone => zone.x === position.x && zone.y === position.y && zone.surface === position.zone));
+      }
+    }
+  }
+});
