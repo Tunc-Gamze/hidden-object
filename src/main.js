@@ -55,7 +55,7 @@ async function startLevel(id) {
       if (!run.ready || !run.alive) return;
       clearTimeout(run.completionTimer);
       session.restart();
-      scene.reset(session.objects);
+      scene.reset(session.objects, session.decoys);
       view.scene.inert = false;
       view.update(session);
       sound.play('ui');
@@ -82,7 +82,7 @@ async function startLevel(id) {
     run.view = view;
     view.sound(progress.data.sound);
     view.storage(progress.available);
-    const scene = createScene(view.scene, { ...level, objects: session.objects }, objectId => {
+    const scene = createScene(view.scene, { ...level, objects: session.objects, decoys: session.decoys }, objectId => {
       if (!run.ready || designMode || !session.find(objectId)) return false;
       view.update(session, objectId);
       sound.play('found');

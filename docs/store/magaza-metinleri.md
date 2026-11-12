@@ -18,6 +18,7 @@ Kategori: Oyun → Bulmaca · Etiketler: gizli nesne, eşya bulma, rahatlatıcı
 > ✦ 12 oda, 130'dan fazla saklı eşya
 > ✦ Her oynayışta eşyalar farklı yerlere saklanır, tekrar oynamak hep yeni
 > ✦ Takıldığında ipucu kullan; her odada sınırlı ipucu hakkın var
+> ✦ Odalar ilerledikçe zorlaşır: listede olmayan şaşırtıcı eşyalar, eğik duran nesneler ve son odalarda yalnızca siluetler
 > ✦ Süre baskısı yok: kendi temponda oyna
 > ✦ Skorunu ve en iyi süreni geliştir
 > ✦ Eşya listesi Türkçe ve İngilizce: oynarken kelime de öğren
@@ -44,6 +45,7 @@ Kategori: Oyun → Bulmaca · Etiketler: gizli nesne, eşya bulma, rahatlatıcı
 > ✦ 12 rooms and more than 130 hidden objects
 > ✦ Objects move to new hiding spots every time you replay
 > ✦ Stuck? Use a hint, but each room has only a few
+> ✦ Rooms get harder: look-alike decoys, tilted objects and, in the last rooms, silhouettes only
 > ✦ No timer pressure: play at your own pace
 > ✦ Beat your best score and time
 > ✦ Bilingual object list (English and Turkish), so you can pick up new words while you play

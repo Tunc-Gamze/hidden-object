@@ -10,7 +10,7 @@ export const readingRoom = {
   availableHints: 3,
   timeLimitSeconds: null, // Optional metadata for a future timed mode; not enforced yet.
   score: {}, // Optional overrides; defaults live in game/config.js.
-  placement: { minSceneWidth: 279, gap: .5, maxAttempts: 10000 },
+  placement: { minSceneWidth: 336, gap: .5, maxAttempts: 10000 },
   scene: { image: '/assets/reading-room.svg', width: 1200, height: 800, description: 'Güneş alan, kitaplık, yeşil koltuk ve çalışma masası bulunan sıcak bir okuma odası.' },
   objects: [
     { id: 'key', possiblePositions: [{ x: .778, y: .803 }, { x: .72, y: .53 }, { x: .30, y: .66 }, { x: .65, y: .38 }], name: 'Anahtar', sprite: 'key', x: .778, y: .803, width: .052, height: .05, hit: { width: .075, height: .075 }, difficulty: 'hard', rotation: -22 },

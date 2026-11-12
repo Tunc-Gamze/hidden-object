@@ -57,6 +57,10 @@ Later rooms combine more decorations, progressively smaller (still visible) illu
 
 Stable internal IDs remain unchanged to preserve saved unlocks: kitchen → wizard, greenhouse → alchemy, atelier → Victorian, attic → spaceship, archive → collector. These legacy IDs are not the visible themes.
 
+### Difficulty (free placement and decoys)
+
+Objects are no longer limited to a fixed grid of hiding spots. Each room lists the surfaces where things can rest (shelves, table tops, chests, rugs, floor) in `src/levels/room-surfaces.js`; every run picks random points on those surfaces with a random tilt, then validates 44px touch targets at a 336px-wide scene. Look-alike decoys from other rooms are scattered as well (Level 1: none, Level 12: 14). They are not on the list, and tapping one counts as a wrong tap. Later rooms also blend objects slightly into the room, and rooms 10–12 show silhouettes in the checklist until an object is found. The curve lives in `difficultyCurve` in the same file.
+
 ## Controls and pause
 
 | Input | Action |

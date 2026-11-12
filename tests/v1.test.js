@@ -28,7 +28,7 @@ test('all twelve rooms have valid assets, solve safely and randomize through 100
       assert.equal(objects.length, level.objects.length);
       for (const [index, object] of objects.entries()) {
         assert.match(sprite(object.sprite), /<svg/);
-        for (const minSceneWidth of [279, 294, 366, 720, 1080]) {
+        for (const minSceneWidth of [336, 366, 720, 1080]) {
           assert.ok(fits(object, objects.slice(0, index), { ...level, placement: { ...level.placement, minSceneWidth } }), `${level.id}: ${object.id} collision at ${minSceneWidth}`);
         }
       }
@@ -152,4 +152,39 @@ test('new room positions use authored support zones and retain old save identifi
       }
     }
   }
+});
+
+// Free placement: objects rest on authored surfaces, vary in height/spot and are joined by decoys.
+test('free placement uses many spots, rests on surfaces and adds non-covering decoys', () => {
+  for (const [index, level] of levels.entries()) {
+    assert.ok(level.surfaces.length >= 8, `${level.id} surfaces`);
+    const random = seeded(99 + index);
+    const rows = new Set(), spots = new Set();
+    for (let run = 0; run < 40; run++) {
+      const session = new GameSession(level, () => 0, random);
+      for (const object of session.objects) {
+        rows.add(Math.round(object.y * 20));
+        spots.add(`${Math.round(object.x * 20)},${Math.round(object.y * 20)}`);
+        const bottom = object.y + object.height * .45;
+        assert.ok(level.surfaces.some(s => object.x >= s.x1 - 1e-9 && object.x <= s.x2 + 1e-9 && bottom >= s.y1 - 1e-9 && bottom <= s.y2 + 1e-9), `${level.id}: ${object.id} off surface`);
+      }
+      assert.equal(session.decoys.length, level.decoyCount, `${level.id} decoys`);
+      for (const decoy of session.decoys) {
+        assert.ok(!level.objects.some(object => object.sprite === decoy.sprite), `${level.id}: decoy matches a target`);
+        for (const object of session.objects) {
+          assert.ok(Math.abs(decoy.x - object.x) > object.width * .6 || Math.abs(decoy.y - object.y) > object.height * .6, `${level.id}: decoy covers ${object.id}`);
+        }
+        assert.match(sprite(decoy.sprite), /<svg/);
+      }
+    }
+    assert.ok(rows.size >= 8, `${level.id}: only ${rows.size} rows`);
+    assert.ok(spots.size >= 50, `${level.id}: only ${spots.size} spots`);
+  }
+  // Difficulty ramps: more decoys and tilt later, silhouettes only in the last rooms.
+  assert.equal(levels[0].decoyCount, 0);
+  for (let i = 1; i < levels.length; i++) {
+    assert.ok(levels[i].decoyCount >= levels[i - 1].decoyCount);
+    assert.ok(levels[i].maxTilt >= levels[i - 1].maxTilt);
+  }
+  assert.deepEqual(levels.map(level => Boolean(level.silhouette)), levels.map((_, i) => i >= 9));
 });

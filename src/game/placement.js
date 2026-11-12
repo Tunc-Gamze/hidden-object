@@ -32,18 +32,37 @@ function shuffle(items, random) {
   return result;
 }
 
+// A random resting point on the room's authored surfaces: the object's bottom sits on the surface.
+function surfacePoint(object, level, random) {
+  const surfaces = level.surfaces;
+  const weights = surfaces.map(s => s.x2 - s.x1 + .04);
+  let pick = random() * weights.reduce((a, b) => a + b, 0);
+  const surface = surfaces.find((_, i) => (pick -= weights[i]) < 0) ?? surfaces[surfaces.length - 1];
+  const x = surface.x1 + random() * (surface.x2 - surface.x1);
+  const bottom = surface.y1 + random() * (surface.y2 - surface.y1);
+  const tilt = level.maxTilt ?? 0;
+  return { x, y: bottom - object.height * .45, rotation: (object.rotation || 0) + (random() * 2 - 1) * tilt };
+}
+
+const SURFACE_CANDIDATES = 40;
+
 /** Resolves a catalog into independent run objects; never mutates level data. */
 export function createPlacement(level, previous = [], random = Math.random) {
   const old = new Map(previous.map(object => [object.id, object]));
-  const candidates = level.objects.map(object => {
+  const free = level.surfaces?.length > 0;
+  const makeCandidates = () => level.objects.map(object => {
+    if (free) return Array.from({ length: SURFACE_CANDIDATES }, () => ({ ...object, ...surfacePoint(object, level, random) }));
     const positions = object.possiblePositions?.length ? object.possiblePositions : [{ x: object.x, y: object.y }];
     return shuffle(positions, random).map(position => ({ ...object, x: position.x, y: position.y }));
   });
   const changed = object => !old.has(object.id) || object.x !== old.get(object.id).x || object.y !== old.get(object.id).y;
   const budget = Math.min(100000, Math.max(0, Math.floor(level.placement?.maxAttempts ?? 10000)));
 
-  // First try to move every object. If constrained, permit unchanged positions.
-  for (const requireChange of [true, false]) {
+  // Free placement retries with fresh random points; authored positions first try to move
+  // every object, then permit unchanged positions.
+  const rounds = free ? [true, true, true, true, true, true] : [true, false];
+  for (const requireChange of rounds) {
+    const candidates = makeCandidates();
     let attempts = 0;
     const chosen = [];
     function search(index) {
@@ -62,7 +81,7 @@ export function createPlacement(level, previous = [], random = Math.random) {
     if (result) return result;
   }
 
-  // Designer-authored baseline is a finite, validated fallback, never random XY.
+  // Designer-authored baseline is a finite, validated fallback.
   const fallback = [];
   for (const object of level.objects) {
     const baseline = { ...object };
@@ -70,4 +89,28 @@ export function createPlacement(level, previous = [], random = Math.random) {
     fallback.push(baseline);
   }
   return fallback;
+}
+
+/**
+ * Look-alike props that are not on the checklist. Purely visual: tapping one counts as a miss.
+ * They never cover a target's centre, so every target stays visible and tappable.
+ */
+export function createDecoys(level, objects, random = Math.random) {
+  const count = Math.min(level.decoyCount ?? 0, level.decoyPool?.length ?? 0);
+  if (!count || !level.surfaces?.length || !objects.length) return [];
+  const { width, height } = objects[0];
+  const sprites = shuffle(level.decoyPool, random).slice(0, count);
+  const clear = (point, others, factor) => others.every(other =>
+    Math.abs(point.x - other.x) > width * factor || Math.abs(point.y - other.y) > height * factor);
+  const decoys = [];
+  for (const sprite of sprites) {
+    for (let attempt = 0; attempt < 60; attempt++) {
+      const point = surfacePoint({ width, height, rotation: 0 }, level, random);
+      if (point.x < width / 2 || point.x > 1 - width / 2 || point.y < height / 2 || point.y > 1 - height / 2) continue;
+      if (!clear(point, objects, .62) || !clear(point, decoys, .5)) continue;
+      decoys.push({ id: `decoy-${decoys.length}`, sprite, width, height, ...point });
+      break;
+    }
+  }
+  return decoys;
 }

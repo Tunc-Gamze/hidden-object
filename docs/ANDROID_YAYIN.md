@@ -73,4 +73,4 @@ Hem debug APK hem de release AAB'den bundletool ile üretilen APK seti test edil
 | Kapat/aç, kayıt korunuyor | Geçti | Geçti | force-stop sonrası ilerleme, en iyi skor ve ses ayarı korunuyor |
 | Ses açık/kapalı | Geçti | — | Tercih kaydediliyor |
 | logcat: crash / ANR | 0 | 0 | Yalnızca WebView'in zararsız ilk açılış önbellek mesajları ve Capacitor'ın debug köprü logları (release'de kapalı) |
-| Birim testleri (`npm test`) | 20/20 | | 12 odanın her biri 100 rastgele yerleşimde çakışmasız |
+| Birim testleri (`npm test`) | 21/21 | | 12 oda: rastgele yüzey yerleşimi çakışmasız, şaşırtıcı nesneler hedefleri örtmüyor |

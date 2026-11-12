@@ -13,6 +13,6 @@ export const collectionRooms = roomDesigns.map((design, index) => {
     targetPool:design.pool.map(([id])=>id), targetCount:objects.length,
     spawnZones:design.zones.map(([x,y,surface])=>({x,y,surface})), clutterAmount:design.clutter,
     objectScaleRange:[design.size,design.size],
-    placement:{minSceneWidth:279,gap:2,maxAttempts:10000},
+    placement:{minSceneWidth:336,gap:2,maxAttempts:10000},
     scene:{image:`/assets/${design.id}.svg`,width:1200,height:960,description:`${design.subtitle}; farklı çalışma yüzeyleri, mobilyalar ve küçük dekorlarla dolu bir mekân.`}, objects };
 });

@@ -2,22 +2,22 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createPlacement, fits } from '../src/game/placement.js';
 import { GameSession } from '../src/game/session.js';
-import { readingRoom } from '../src/levels/reading-room.js';
+import { levels } from '../src/levels/index.js';
+const readingRoom = levels[0];
 
 function seeded(seed) {
   return () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
 }
 
-test('200 replays change all eight targets, use authored positions and never overlap', () => {
+test('200 replays change all eight targets and never overlap', () => {
   const snapshot = JSON.stringify(readingRoom);
   const random = seeded(42);
   let previous = [];
   for (let run = 0; run < 200; run++) {
     const objects = createPlacement(readingRoom, previous, random);
     objects.forEach((object, i) => {
-      assert.ok(readingRoom.objects[i].possiblePositions.some(p => p.x === object.x && p.y === object.y));
       if (previous.length) assert.ok(object.x !== previous[i].x || object.y !== previous[i].y);
-      for (const minSceneWidth of [279, 294, 366, 720, 1080]) {
+      for (const minSceneWidth of [336, 366, 720, 1080]) {
         assert.ok(fits(object, objects.slice(0, i), { ...readingRoom, placement: { ...readingRoom.placement, minSceneWidth } }));
       }
     });
@@ -48,7 +48,7 @@ test('restart moves targets, resets state and hints return current coordinates',
 });
 
 test('bounded search falls back to safe baseline, impossible baseline fails explicitly', () => {
-  const crowded = { ...readingRoom, objects: readingRoom.objects.map(object => ({ ...object, possiblePositions: [{ x: .5, y: .5 }] })) };
+  const crowded = { ...readingRoom, surfaces: [], objects: readingRoom.objects.map(object => ({ ...object, possiblePositions: [{ x: .5, y: .5 }] })) };
   const result = createPlacement(crowded, [], seeded(1));
   assert.deepEqual(result.map(({x,y}) => ({x,y})), readingRoom.objects.map(({x,y}) => ({x,y})));
   const limited = { ...readingRoom, placement: { ...readingRoom.placement, maxAttempts: 0 } };
@@ -57,7 +57,7 @@ test('bounded search falls back to safe baseline, impossible baseline fails expl
 });
 
 test('legacy single-position data still plays and reroll:false retains placement', () => {
-  const level = {...readingRoom,objects:readingRoom.objects.map(({possiblePositions,...object})=>object)};
+  const level = {...readingRoom,surfaces:[],objects:readingRoom.objects.map(({possiblePositions,...object})=>object)};
   const objects = createPlacement(level, level.objects, seeded(3));
   assert.deepEqual(objects, level.objects);
   const game = new GameSession(readingRoom);

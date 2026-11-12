@@ -58,3 +58,7 @@ button:disabled { cursor: default; }
 .privacy-link { background: none; border: 0; padding: 4px 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .privacy-content p { text-align: left; line-height: 1.55; }
 .privacy-content .primary-button { width: 100%; margin-top: 12px; }
+
+/* Difficulty: objects blend into later rooms; hard rooms list silhouettes until found. */
+.scene .object-art:not(.is-found) { opacity: var(--art-opacity, 1); filter: saturate(var(--art-saturate, 1)) drop-shadow(1px 2px 1px #3e36252b); }
+.object-list.silhouette li:not(.is-found) .item-art svg { filter: brightness(0); opacity: .45; }

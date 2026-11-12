@@ -1,5 +1,5 @@
 import { rulesFor } from './config.js';
-import { createPlacement } from './placement.js';
+import { createPlacement, createDecoys } from './placement.js';
 
 /** Pure game state. No DOM, scene rendering, or level-specific rules. */
 export class GameSession {
@@ -14,7 +14,10 @@ export class GameSession {
   }
 
   restart({ reroll = true } = {}) {
-    if (reroll || !this.objects) this.objects = createPlacement(this.level, this.objects, this.random);
+    if (reroll || !this.objects) {
+      this.objects = createPlacement(this.level, this.objects, this.random);
+      this.decoys = createDecoys(this.level, this.objects, this.random);
+    }
     this.found = new Set();
     this.mistakes = 0;
     this.usedHints = 0;

@@ -8,7 +8,25 @@ export function createScene(container, level, onFind, onMiss) {
   background.alt = level.scene.description;
   background.draggable = false;
   container.append(background);
+  // Later rooms fade objects slightly into the room (same look for targets and decoys).
+  const blend = level.blend ?? 0;
+  container.style.setProperty('--art-opacity', String(1 - .35 * blend));
+  container.style.setProperty('--art-saturate', String(1 - .6 * blend));
   const buttons = new Map();
+  let decoyArt = [];
+
+  function renderDecoys(decoys = []) {
+    decoyArt.forEach(element => element.remove());
+    decoyArt = decoys.map(decoy => {
+      const art = document.createElement('div');
+      art.className = 'object-art';
+      art.style.cssText = `left:${decoy.x * 100}%;top:${decoy.y * 100}%;width:${decoy.width * 100}%;height:${decoy.height * 100}%;--rotation:${decoy.rotation || 0}deg`;
+      art.innerHTML = sprite(decoy.sprite);
+      return art;
+    });
+    // Decoys sit under the targets so a target is never hidden by one.
+    background.after(...decoyArt);
+  }
 
   function renderObjects(objects) {
     for (const { art, target } of buttons.values()) { art.remove(); target.remove(); }
@@ -39,6 +57,7 @@ export function createScene(container, level, onFind, onMiss) {
       buttons.set(object.id, { art, target });
     }
   }
+  renderDecoys(level.decoys);
   renderObjects(level.objects);
 
   container.addEventListener('click', event => {
@@ -57,8 +76,9 @@ export function createScene(container, level, onFind, onMiss) {
       container.append(ring);
       setTimeout(() => ring.remove(), 2100);
     },
-    reset(objects = level.objects) {
+    reset(objects = level.objects, decoys = level.decoys) {
       container.querySelectorAll('.feedback,.hint-ring').forEach(element => element.remove());
+      renderDecoys(decoys);
       renderObjects(objects);
     },
   };
