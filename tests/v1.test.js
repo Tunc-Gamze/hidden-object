@@ -188,3 +188,17 @@ test('free placement uses many spots, rests on surfaces and adds non-covering de
   }
   assert.deepEqual(levels.map(level => Boolean(level.silhouette)), levels.map((_, i) => i >= 9));
 });
+
+test('english learning: every target has a word pair, turkish hides from room 4, word book counts distinct words', async () => {
+  const { learnedWords } = await import('../src/ui/level-select.js');
+  for (const level of levels) for (const object of level.objects) {
+    assert.match(object.englishName, /^[A-Z][A-Za-z' -]+$/, `${level.id}/${object.id}`);
+    assert.ok(object.turkishName?.trim(), `${level.id}/${object.id}`);
+  }
+  assert.deepEqual(levels.map(level => Boolean(level.revealTurkish)), levels.map((_, i) => i >= 3));
+  const progress = { data: { completed: [] } };
+  assert.equal(learnedWords(levels, progress).learned, 0);
+  assert.equal(learnedWords(levels, progress).total, 120);
+  progress.data.completed = [levels[0].id];
+  assert.equal(learnedWords(levels, progress).learned, levels[0].objects.length);
+});

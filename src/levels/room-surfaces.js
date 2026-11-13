@@ -67,17 +67,19 @@ export const roomSurfaces = {
 // Per-level difficulty, in level order. decoys: look-alike props that are not on the list.
 // tilt: max random rotation (deg). blend: 0–1, how much objects fade into the room.
 // silhouette: checklist shows outlines instead of coloured pictures.
+// revealTurkish: from room 4 on, the list shows only the English word; the Turkish meaning
+// appears when the object is found, so the player has to read the English word.
 export const difficultyCurve = [
   { decoys: 0, tilt: 10, blend: 0 },
   { decoys: 3, tilt: 12, blend: .05 },
   { decoys: 4, tilt: 15, blend: .1 },
-  { decoys: 5, tilt: 18, blend: .15 },
-  { decoys: 6, tilt: 20, blend: .2 },
-  { decoys: 7, tilt: 22, blend: .25 },
-  { decoys: 8, tilt: 25, blend: .3 },
-  { decoys: 9, tilt: 28, blend: .35 },
-  { decoys: 10, tilt: 30, blend: .4 },
-  { decoys: 11, tilt: 32, blend: .45, silhouette: true },
-  { decoys: 12, tilt: 35, blend: .5, silhouette: true },
-  { decoys: 14, tilt: 40, blend: .55, silhouette: true },
+  { decoys: 5, tilt: 18, blend: .15, revealTurkish: true },
+  { decoys: 6, tilt: 20, blend: .2, revealTurkish: true },
+  { decoys: 7, tilt: 22, blend: .25, revealTurkish: true },
+  { decoys: 8, tilt: 25, blend: .3, revealTurkish: true },
+  { decoys: 9, tilt: 28, blend: .35, revealTurkish: true },
+  { decoys: 10, tilt: 30, blend: .4, revealTurkish: true },
+  { decoys: 11, tilt: 32, blend: .45, silhouette: true, revealTurkish: true },
+  { decoys: 12, tilt: 35, blend: .5, silhouette: true, revealTurkish: true },
+  { decoys: 14, tilt: 40, blend: .55, silhouette: true, revealTurkish: true },
 ];

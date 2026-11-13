@@ -1,59 +1,59 @@
 # Mağaza metinleri — Saklı Köşe
 
-Uygulama adı (en fazla 30 karakter): **Saklı Köşe: Eşya Bulma**
-Kategori: Oyun → Bulmaca · Etiketler: gizli nesne, eşya bulma, rahatlatıcı, çevrimdışı
+Uygulama adı (en fazla 30 karakter): **Saklı Köşe: İngilizce Kelime** (28 karakter)
+Kategori: Oyun → **Eğitici** (Educational) · Etiketler: İngilizce kelime, gizli nesne, eşya bulma, çevrimdışı
+
+Oyunun ana amacı, eşyaların İngilizcesini Türkçe karşılıklarıyla birlikte öğretmek. Metinler bu yüzden önce öğrenmeyi, sonra oyunu anlatıyor.
 
 ## Türkçe (tr-TR, varsayılan dil)
 
 **Kısa açıklama** (en fazla 80 karakter):
 
-> 12 özgün odada saklanan eşyaları bul. Reklamsız, internetsiz, sakin bir mola.
+> Eşyaları bul, İngilizcesini duy ve öğren. 120 kelime, reklamsız, internetsiz.
 
 **Uzun açıklama** (en fazla 4000 karakter):
 
-> Saklı Köşe, acele etmeden oynanan sakin bir eşya bulma oyunu.
+> Saklı Köşe, eşya bularak İngilizce kelime öğreten sakin bir oyun.
 >
-> Güneşli bir okuma odasından korsan gemisinin kamarasına, firavun mezarından eski bir gözlemevine kadar 12 özgün odayı keşfet. Her odada listedeki eşyaları bul, odayı tamamla ve bir sonraki kapıyı arala.
+> Listede İngilizce bir kelime görürsün: "Compass", "Lantern", "Teapot"… Kelimeyi oku, eşyayı odada bul. Bulduğun anda kelimenin İngilizce okunuşunu duyar, Türkçesini görürsün. Merak ettiğin her kelimeye dokunup tekrar dinleyebilirsin.
 >
-> ✦ 12 oda, 130'dan fazla saklı eşya
-> ✦ Her oynayışta eşyalar farklı yerlere saklanır, tekrar oynamak hep yeni
-> ✦ Takıldığında ipucu kullan; her odada sınırlı ipucu hakkın var
-> ✦ Odalar ilerledikçe zorlaşır: listede olmayan şaşırtıcı eşyalar, eğik duran nesneler ve son odalarda yalnızca siluetler
+> ✦ 12 oda, 120 İngilizce kelime, Türkçe karşılıklarıyla
+> ✦ Her kelimenin İngilizce okunuşu (cihazın kendi sesi, internet gerekmez)
+> ✦ Kademeli öğrenme: ilk odalarda Türkçe karşılık görünür, ilerledikçe gizlenir ve eşyayı bulunca açılır. Kelimeyi hatırlaman gerekir
+> ✦ Kelime Defteri: tamamladığın odaların bütün kelimeleri tek yerde, dokun ve dinle
+> ✦ Her oda bitiminde "Bu odada öğrendiğin kelimeler" özeti
+> ✦ Bazı kelimeler başka odalarda tekrar karşına çıkar, böylece pekişir
+> ✦ Her oynayışta eşyalar farklı yerlere saklanır, odalar ilerledikçe zorlaşır
 > ✦ Süre baskısı yok: kendi temponda oyna
-> ✦ Skorunu ve en iyi süreni geliştir
-> ✦ Eşya listesi Türkçe ve İngilizce: oynarken kelime de öğren
 > ✦ Reklam yok, uygulama içi satın alma yok, hesap yok
-> ✦ İnternet gerektirmez, uçakta ve yolda oynanır
-> ✦ Hiçbir kişisel veri toplanmaz; ilerlemen yalnızca cihazında kalır
+> ✦ İnternet gerektirmez, hiçbir kişisel veri toplanmaz
 >
 > Odalar: Okuma odası, Büyücünün çalışma odası, Simyacının laboratuvarı, Perili Viktorya odası, Uzay gemisi, Büyülü koleksiyoncunun odası, Korsan gemisi kamarası, Dağ kulübesi, Firavun mezarı, Batık gemi, Oyuncakçı atölyesi ve Eski gözlemevi.
 >
-> Biraz dikkat, biraz merak yeter. Dokun, keşfet, biraz yavaşla.
+> Bul, dinle, öğren.
 
 ## English (en-US)
 
 **Short description** (max 80 characters):
 
-> Find hidden objects in 12 original rooms. No ads, no internet, just calm play.
+> Find hidden objects and learn their English names. 120 words, no ads, offline.
 
 **Full description** (max 4000 characters):
 
-> Saklı Köşe ("Hidden Corner") is a calm hidden-object game you play at your own pace.
+> Saklı Köşe ("Hidden Corner") is a calm hidden-object game that teaches English vocabulary to Turkish speakers.
 >
-> Explore 12 original rooms, from a sunny reading room and a pirate captain's cabin to a pharaoh's tomb and an old observatory. Find every object on the list, complete the room and open the next door.
+> Read the English word on the list, find the object in the room, and hear how it is pronounced. The Turkish meaning appears next to it. Tap any word to hear it again.
 >
-> ✦ 12 rooms and more than 130 hidden objects
-> ✦ Objects move to new hiding spots every time you replay
-> ✦ Stuck? Use a hint, but each room has only a few
-> ✦ Rooms get harder: look-alike decoys, tilted objects and, in the last rooms, silhouettes only
-> ✦ No timer pressure: play at your own pace
-> ✦ Beat your best score and time
-> ✦ Bilingual object list (English and Turkish), so you can pick up new words while you play
-> ✦ No ads, no in-app purchases, no account
-> ✦ Works fully offline
-> ✦ Collects no personal data; your progress stays on your device
+> ✦ 12 rooms and 120 English words with Turkish translations
+> ✦ Pronunciation for every word, using the device's own offline voice
+> ✦ Gradual learning: early rooms show the Turkish meaning, later rooms reveal it only after you find the object
+> ✦ Word Book: every word from the rooms you have completed, tap to listen
+> ✦ A word summary at the end of every room
+> ✦ Objects move to new hiding spots every time you replay, and rooms get harder as you go
+> ✦ No timer pressure, no ads, no in-app purchases, no account
+> ✦ Works fully offline and collects no personal data
 >
-> Take a breath, look closely, and enjoy the little discoveries.
+> Find it, hear it, learn it.
 
 ## Grafik varlıklar (docs/store/)
 
@@ -68,6 +68,8 @@ Kategori: Oyun → Bulmaca · Etiketler: gizli nesne, eşya bulma, rahatlatıcı
 Ekran görüntüsü önerilen alt metinleri (en fazla 140 karakter):
 1. `01-list` — Oda seçimi: tamamlanan odalar ve en iyi skorlar
 2. `02-grid` — Korsan kamarası, dağ kulübesi ve diğer kilitli odalar
-3. `03-pirate` — Korsan gemisi kamarasında 12 saklı eşya
-4. `04-winter` — Dağ kulübesinde bulunan eşyalar işaretleniyor
+3. `03-pirate` — İngilizce kelime listesi: kelimeyi oku, eşyayı bul
+4. `04-winter` — Bulunan eşyanın İngilizcesi ve Türkçesi
 5. `05-complete` — Oda tamamlandı ekranı ve toplam skor
+
+> **Not:** Mevcut 5 ekran görüntüsü öğrenme özelliklerinden (kelime kartı, Kelime Defteri, oda sonu kelime özeti) önce çekildi. Yayından önce bunları gösteren görüntülerle yenilenmeli. Öne çıkan görseldeki metin de "İngilizce kelime öğren" mesajını taşıyacak şekilde güncellenmeli.

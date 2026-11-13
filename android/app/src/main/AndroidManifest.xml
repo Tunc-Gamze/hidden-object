@@ -31,6 +31,14 @@
         </provider>
     </application>
 
+    <!-- Android 11+ package visibility: lets the app find the device's text-to-speech engine
+         for English pronunciation. This is not a permission. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <!-- Permissions: none. The game is fully offline; web files are served from the APK.
          tools:node="remove" also strips INTERNET if a library tries to merge it in. -->
     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />

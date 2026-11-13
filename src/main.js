@@ -2,6 +2,7 @@ import { levels } from './levels/index.js';
 import { GameSession } from './game/session.js';
 import { ProgressStore } from './game/progress.js';
 import { SoundPlayer } from './audio/sound.js';
+import { speak, stopSpeech } from './audio/speech.js';
 import { createScene } from './ui/scene.js';
 import { createGameView } from './ui/game-view.js';
 import { showLevelSelect } from './ui/level-select.js';
@@ -28,9 +29,12 @@ function selectLevels() {
   showLevelSelect(root, levels, progress, startLevel, () => {
     toggleSound();
     selectLevels();
-  });
+  }, say);
   window.scrollTo(0, 0);
 }
+
+// Tapping a word always pronounces it; automatic pronunciation follows the sound setting.
+function say(word) { void speak(word); }
 
 function toggleSound() {
   progress.setSound(!progress.data.sound);
@@ -77,7 +81,7 @@ async function startLevel(id) {
         sound.play('ui');
       }, next: () => {
         if (session.complete && index + 1 < levels.length) startLevel(levels[index + 1].id);
-      }, toggleSound,
+      }, toggleSound, say,
     });
     run.view = view;
     view.sound(progress.data.sound);
@@ -86,6 +90,8 @@ async function startLevel(id) {
       if (!run.ready || designMode || !session.find(objectId)) return false;
       view.update(session, objectId);
       sound.play('found');
+      const word = level.objects.find(object => object.id === objectId)?.englishName;
+      if (progress.data.sound) setTimeout(() => { if (run.alive) say(word); }, 280);
       if (session.complete) {
         view.scene.inert = true;
         progress.complete(id, { score: session.score, elapsedMs: session.elapsedMs });
@@ -141,12 +147,13 @@ function pauseGame() {
 function goToBackground() {
   pauseGame();
   sound.suspend();
+  stopSpeech();
 }
 
 // System back: dialogs close first, a running level pauses, the room list exits the app.
 function handleBack() {
   const open = selector => root.querySelector(selector)?.open;
-  if (open('#privacy-dialog')) { root.querySelector('#privacy-dialog').close(); return; }
+  for (const id of ['#privacy-dialog', '#word-book']) if (open(id)) { root.querySelector(id).close(); return; }
   if (!active) return 'exit';
   if (open('#pause-dialog')) { active.resume?.(); return; }
   if (open('#completion') || !active.ready || !active.session?.playing) { selectLevels(); return; }

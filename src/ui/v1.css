@@ -62,3 +62,51 @@ button:disabled { cursor: default; }
 /* Difficulty: objects blend into later rooms; hard rooms list silhouettes until found. */
 .scene .object-art:not(.is-found) { opacity: var(--art-opacity, 1); filter: saturate(var(--art-saturate, 1)) drop-shadow(1px 2px 1px #3e36252b); }
 .object-list.silhouette li:not(.is-found) .item-art svg { filter: brightness(0); opacity: .45; }
+
+/* English learning: the English word leads, the Turkish meaning supports it. */
+.object-list li[data-say] { cursor: pointer; }
+.object-list li[data-say]:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.item-name { text-align: center; }
+.item-name .word-en { display: block; font-size: 13px; font-weight: 600; color: #2f4d3f; line-height: 1.2; }
+.item-name .word-tr { display: block; margin-top: 3px; font-size: 10px; opacity: .75; line-height: 1.25; }
+.object-list.hide-turkish li:not(.is-found) .word-tr { visibility: hidden; position: relative; }
+.object-list.hide-turkish li:not(.is-found) .word-tr::after { content: '· · ·'; visibility: visible; position: absolute; inset: 0; text-align: center; }
+/* A found word stays readable: it is the moment of learning, not a crossed-out task. */
+.object-list li.is-found .item-name { text-decoration: none; color: #2f4d3f; }
+.object-list li.is-found .item-art { opacity: .85; }
+.object-list li.is-found .word-tr { opacity: 1; color: #4d7350; font-weight: 600; }
+.say-icon { position: absolute; top: 5px; left: 6px; width: 14px; height: 14px; color: #8a9a82; }
+.say-icon svg { width: 100%; height: 100%; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.checklist-tr { font-size: .6em; font-weight: 400; color: #8a8e7d; }
+
+/* Word card shown when an object is found. */
+.found-toast { display: flex; align-items: center; gap: 12px; padding: 10px 20px 10px 12px; text-align: left; }
+.found-toast .item-art { width: 46px; height: 40px; margin: 0; flex: none; }
+.found-toast .word-text strong { display: block; font-size: 20px; font-family: Georgia, serif; font-weight: 400; color: #23402f; }
+.found-toast .word-text small { display: block; font-size: 13px; color: #4d7350; }
+
+/* Word chips: completion screen and word book. */
+.word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; text-align: left; }
+.word-chip { position: relative; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 22px 6px 6px; border: 1px solid #deded0; border-radius: 10px; background: #fbfaf4; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.word-chip:active { background: #ebefdf; }
+.word-chip .item-art { width: 34px; height: 30px; margin: 0; flex: none; }
+.word-chip .word-text { min-width: 0; overflow-wrap: anywhere; }
+.word-chip strong { display: block; font-size: 12px; font-weight: 600; color: #2f4d3f; line-height: 1.2; }
+.word-chip small { display: block; font-size: 10px; color: #6d7a63; line-height: 1.25; }
+.word-chip .say-icon { left: auto; right: 6px; top: 50%; transform: translateY(-50%); }
+.room-words { margin: 4px 0 14px; text-align: left; }
+.room-words h3, .word-book-content h3 { font-size: 12px; font-weight: 600; letter-spacing: .5px; color: #5d7955; margin: 0 0 9px; }
+.word-book-content { text-align: left; }
+.word-book-content > h2, .word-book-content > .eyebrow { text-align: center; }
+.word-book-content section { margin: 18px 0; }
+.locked-words p { margin: 0; font-size: 11px !important; color: #9a9a88 !important; }
+.journey-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 24px 0; }
+.journey-row .journey-progress { margin: 0; }
+@media (max-width: 600px) {
+  .item-name .word-en { font-size: 11px; }
+  .item-name .word-tr { font-size: 9px; }
+  .say-icon { width: 12px; height: 12px; top: 4px; left: 4px; }
+  .word-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .found-toast .word-text strong { font-size: 18px; }
+}
+.word-chip:focus:not(:focus-visible), .object-list li:focus:not(:focus-visible) { outline: none; }

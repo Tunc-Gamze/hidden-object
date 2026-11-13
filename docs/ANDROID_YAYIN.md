@@ -10,6 +10,7 @@ Saklı Köşe bir web oyunu (JS + SVG). Android uygulaması **Capacitor 8** ile 
 | minSdk | 24 (Android 7.0) | Capacitor 8'in alt sınırı. Aktif Android cihazların neredeyse tamamını kapsar |
 | Ekran yönü | Dikey (portrait) kilitli | Arayüz telefonda dikey düzene göre tasarlanmış (sahne + eşya listesi aynı ekranda) |
 | İzinler | Yok | INTERNET izni `tools:node="remove"` ile kaldırıldı. Oyun tamamen çevrimdışı |
+| Seslendirme (TTS) | Yerel `SpeechPlugin` | Kelimelerin İngilizce okunuşu için cihazın kendi metin okuma motoru kullanılır. Manifest'teki `<queries>` (TTS_SERVICE) izin değildir, Android 11+ cihazda bu motoru bulmak için gerekir. Cihazda İngilizce ses yoksa hoparlör sessiz kalır, oyun etkilenmez |
 | R8 / kaynak küçültme | Açık (release) | APK 4,9 MB → 1,4 MB |
 | Native kütüphane (.so) | Yok | 16 KB sayfa boyutu şartı (1 Şubat 2027) otomatik karşılanıyor |
 
@@ -73,4 +74,16 @@ Hem debug APK hem de release AAB'den bundletool ile üretilen APK seti test edil
 | Kapat/aç, kayıt korunuyor | Geçti | Geçti | force-stop sonrası ilerleme, en iyi skor ve ses ayarı korunuyor |
 | Ses açık/kapalı | Geçti | — | Tercih kaydediliyor |
 | logcat: crash / ANR | 0 | 0 | Yalnızca WebView'in zararsız ilk açılış önbellek mesajları ve Capacitor'ın debug köprü logları (release'de kapalı) |
-| Birim testleri (`npm test`) | 21/21 | | 12 oda: rastgele yüzey yerleşimi çakışmasız, şaşırtıcı nesneler hedefleri örtmüyor |
+| Birim testleri (`npm test`) | 22/22 | | 12 oda: rastgele yüzey yerleşimi çakışmasız, şaşırtıcı nesneler hedefleri örtmüyor |
+
+### İngilizce öğrenme özellikleri (Huawei Mate 10 Lite, Android 8, debug, 13.11.2026)
+
+| Senaryo | Sonuç | Not |
+| --- | --- | --- |
+| Kelimeye dokununca okunuş | Geçti | Google TTS'in cihazdaki çevrimdışı en-US sesi kullanıldı |
+| Eşya bulununca otomatik okunuş + kelime kartı | Geçti | "Compass / Pusula" kartı, ses açıkken okunuyor |
+| Oda 4+ Türkçe gizli, bulununca açılıyor | Geçti | Oda 6'da denendi |
+| Oda sonu kelime özeti | Geçti | 12 kelime, dokununca okunuyor |
+| Kelime Defteri | Geçti | 5 tamamlanmış oda, 48 / 120 kelime |
+| Geri tuşu: Kelime Defteri açıkken | Geçti | Sadece pencereyi kapatıyor |
+| logcat: crash / ANR | 0 | |

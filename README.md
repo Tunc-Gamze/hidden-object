@@ -1,6 +1,6 @@
 # Saklı Köşe — Hidden Object V1
 
-A small, complete hidden-object game for desktop and mobile browsers. Explore twelve illustrated rooms, find the objects in your checklist, and unlock the next room. Replays use different, designer-approved hiding positions.
+A hidden-object game that teaches English vocabulary to Turkish speakers. Read the English word, find the object in one of twelve illustrated rooms, hear the word pronounced and see its Turkish meaning. Replays use different, designer-approved hiding positions.
 
 Built on the existing JavaScript/SVG prototype: the original reading room, normalized coordinates, hint system, scoring rules, placement solver, and level-design tool are retained and extended. This is a **web project, not a Unity project**; no Unity Editor setup is required.
 
@@ -16,6 +16,15 @@ Built on the existing JavaScript/SVG prototype: the original reading room, norma
 - The completion panel shows objects found, time, mistakes, hints used and score. Continue with **Sonraki Level**, replay with **Tekrar Oyna**, or return using **Level Seçimi**. Level 6 has no next-level action.
 
 Navigation is in Turkish. Every target has English and Turkish names in data, a bilingual checklist, and a brief nonblocking bilingual found notification. Scoring starts at **1000**, has a floor of **0**, and awards a single **500-point completion bonus**. Time does not affect score. There is no forced time limit in V1.
+
+## English learning (the main goal)
+
+- **English first:** the checklist leads with the English word; the Turkish meaning is smaller underneath.
+- **Gradual recall:** rooms 1–3 always show the Turkish meaning. From room 4 on it is hidden (`· · ·`) and revealed when the object is found, so the player has to read the English word (`revealTurkish` in `difficultyCurve`).
+- **Pronunciation:** finding an object speaks its English name (when sound is on); tapping any word speaks it again. Android uses the device's text-to-speech engine through a small native plugin (`android/.../SpeechPlugin.java`); browsers use the Web Speech API (`src/audio/speech.js`). Offline, nothing is recorded or sent.
+- **Word card:** a found object shows a card with its picture, English word and Turkish meaning.
+- **Room summary:** the completion screen lists the room's words, each tappable.
+- **Word Book (Kelime Defteri):** on the room list; collects every word from completed rooms (120 distinct words in total). Some words recur in later rooms on purpose, as review.
 
 ## Twelve themed environments
 
@@ -43,11 +52,11 @@ All artwork is original geometric SVG, with no downloaded assets. It is stylized
 ### Target pools (English — Turkish)
 
 - **Level 1:** Key — Anahtar; Glasses — Gözlük; Book — Kitap; Cup — Kupa; Alarm Clock — Çalar Saat; Feather — Tüy; Scissors — Makas; Star Ornament — Yıldız Süsü.
-- **Level 2:** Crystal — Kristal; Potion — İksir; Quill — Tüy Kalem; Scroll — Parşömen; Magic Key — Büyülü Anahtar; Wand — Asa; Moon Charm — Ay Tılsımı; Grimoire — Büyü Kitabı; Ritual Bell — Ritüel Çanı.
+- **Level 2:** Crystal — Kristal; Potion — İksir; Quill — Tüy Kalem; Scroll — Parşömen; Magic Key — Büyülü Anahtar; Wand — Sihirli Değnek; Moon Charm — Ay Tılsımı; Grimoire — Büyü Kitabı; Ritual Bell — Ritüel Çanı.
 - **Level 3:** Flask — Deney Şişesi; Balance — Terazi; Herb — Şifalı Ot; Mortar — Havan; Tongs — Maşa; Specimen Jar — Numune Kavanozu; Lab Notes — Deney Defteri; Funnel — Huni; Hourglass — Kum Saati; Crystal — Kristal.
 - **Level 4:** Pocket Watch — Cep Saati; Old Key — Eski Anahtar; Candle — Mum; Porcelain Doll — Porselen Bebek; Photograph — Fotoğraf; Brooch — Broş; Hand Fan — Yelpaze; Hand Mirror — El Aynası; Music Box — Müzik Kutusu; Sealed Letter — Mühürlü Mektup; Scissors — Makas.
 - **Level 5:** Helmet — Kask; Energy Cell — Enerji Hücresi; Wrench — İngiliz Anahtarı; Data Chip — Veri Çipi; Robot Head — Robot Kafası; Tablet — Tablet; Copper Coil — Bakır Bobin; Scanner — Tarayıcı; Antenna — Anten; Space Glove — Uzay Eldiveni; Canister — Tüp; Satellite Model — Uydu Maketi.
-- **Level 6:** Compass — Pusula; Ancient Coin — Antik Sikke; Ceremonial Mask — Tören Maskesi; Crystal Skull — Kristal Kafatası; Telescope — Teleskop; Scarab — Bokböceği Tılsımı; Stone Idol — Taş İdol; Astrolabe — Usturlap; Elixir Vial — İksir Tüpü; Winding Key — Kurma Anahtarı; Treasure Map — Hazine Haritası; Hourglass — Kum Saati.
+- **Level 6:** Compass — Pusula; Ancient Coin — Antik Sikke; Ceremonial Mask — Tören Maskesi; Crystal Skull — Kristal Kafatası; Telescope — Teleskop; Scarab — Bokböceği Tılsımı; Stone Idol — Taş İdol; Astrolabe — Usturlap; Elixir Vial — İksir Şişesi; Winding Key — Kurma Anahtarı; Treasure Map — Hazine Haritası; Hourglass — Kum Saati.
 
 Each room currently uses its whole authored pool (8–12 targets); random subset selection is not enabled. Most targets are unique to their room; a few related objects recur across themes.
 

@@ -1,6 +1,6 @@
 # Play Console "Uygulama içeriği" cevap önerileri — Saklı Köşe
 
-Kod incelemesine göre: uygulamada ağ erişimi yok (INTERNET izni manifest'ten kaldırıldı), üçüncü taraf SDK yok (yalnızca Capacitor çekirdeği ve App eklentisi: ikisi de yerel, veri göndermez), reklam, analitik, hesap ve satın alma yok. Kayıt WebView `localStorage` ile cihazda tutuluyor.
+Kod incelemesine göre: uygulamada ağ erişimi yok (INTERNET izni manifest'ten kaldırıldı), üçüncü taraf SDK yok (yalnızca Capacitor çekirdeği ve App eklentisi: ikisi de yerel, veri göndermez), reklam, analitik, hesap ve satın alma yok. Kayıt WebView `localStorage` ile cihazda tutuluyor. Kelime okunuşu için cihazın kendi metin okuma (TTS) motoru kullanılıyor: uygulama yalnızca oyundaki İngilizce kelimeyi motora veriyor, mikrofon kullanılmıyor, ses kaydı yok, uygulama dışına veri gönderilmiyor.
 
 ## Data Safety (Veri güvenliği) formu
 
@@ -31,10 +31,11 @@ Oyun her yaşa uygun. Yine de ilk sürüm için **"13–15, 16–17, 18 ve üzer
 - 13 yaş altı grup seçilirse uygulama Families (Aileler) politikasına tabi olur. Saklı Köşe veri toplamadığı ve reklam içermediği için bu politikaya zaten büyük ölçüde uyar, ama inceleme daha sıkı ve uzun olur.
 - Google, mağaza görsellerinde "çocuklara yönelik" izlenimi veren öğeler olup hedef kitlede çocuk yoksa uygulamayı reddedebiliyor. Bizim görsellerimiz sade oda çizimleri, risk düşük.
 - Sonradan çocukları da hedef kitleye eklemek mümkün.
+- **Güncelleme (13.11.2026):** Oyunun ana amacı İngilizce kelime öğretmek. İlkokul/ortaokul çağındaki çocuklar asıl hedefse 13 yaş altı grupları da seçmek doğru olur. O zaman Families politikası geçerli olur: reklam ve veri toplama olmadığı için uyum kolay, ama "Öğretmenlerin Onayladığı" (Teacher Approved) gibi ek programlar ve daha uzun inceleme süresi gündeme gelir. Bu bir iş kararı, yayından önce netleştirilmeli.
 
 ## İçerik derecelendirme (IARC) anketi notları
 
-Kategori: **Oyun**. Beklenen sonuç: PEGI 3 / ESRB Everyone / USK 0 / IARC 3+.
+Kategori: **Oyun → Eğitici** (oyunun ana amacı İngilizce kelime öğretmek). Beklenen sonuç: PEGI 3 / ESRB Everyone / USK 0 / IARC 3+.
 
 | Konu | Cevap | Not |
 | --- | --- | --- |
