@@ -1,6 +1,6 @@
 // In-app privacy notice (Google Play requires it inside the app, even when no data is collected).
-// Set PRIVACY_POLICY_URL once the policy page is published (see docs/store/gizlilik-politikasi.md).
-export const PRIVACY_POLICY_URL = '';
+// Published in the Tunc-Gamze/tungame-privacy repo (GitHub Pages), shared by all TunHub games.
+export const PRIVACY_POLICY_URL = 'https://tunc-gamze.github.io/tungame-privacy/sakli-kose/';
 
 export function privacyDialogHtml() {
   const link = PRIVACY_POLICY_URL

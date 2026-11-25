@@ -159,7 +159,7 @@ tests/                      Node regression and V1 tests
 
 ## Android app (Google Play)
 
-The game ships to Android as a Capacitor 8 app (`android/`, package `com.tuncgames.saklikose`, target API 36, offline, no permissions). Build, signing and emulator test results: [docs/ANDROID_YAYIN.md](docs/ANDROID_YAYIN.md). Store texts, graphics, privacy policy and Play Console answers: [docs/store/](docs/store/). Publishing steps: [PLAY_CONSOLE_ADIMLARI.md](PLAY_CONSOLE_ADIMLARI.md). On Android the system back button pauses a level, closes dialogs and exits from the room list; leaving the app pauses the run and suspends audio.
+The game ships to Android as a Capacitor 8 app (`android/`, package `com.tungame.saklikose`, target API 36, offline, no permissions). Build, signing and emulator test results: [docs/ANDROID_YAYIN.md](docs/ANDROID_YAYIN.md). Store texts, graphics, privacy policy and Play Console answers: [docs/store/](docs/store/). Publishing steps: [PLAY_CONSOLE_ADIMLARI.md](PLAY_CONSOLE_ADIMLARI.md). On Android the system back button pauses a level, closes dialogs and exits from the room list; leaving the app pauses the run and suspends audio.
 
 ## Run locally
 

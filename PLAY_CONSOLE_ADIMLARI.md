@@ -2,14 +2,23 @@
 
 Kurallar 11 Kasım 2026'da Google'ın resmi yardım sayfalarından kontrol edildi. Play Console arayüzü ve kurallar değişebilir; her adımda ekrandaki yönergeleri esas alın.
 
-Plan: 4 oyunun hepsi hazır olunca tek bir geliştirici hesabı açılacak, hepsi aynı hesaptan yayınlanacak. Bu yüzden 4 oyunda aynı paket ön ekini (`com.tuncgames.*`) kullanın.
+Plan: 4 oyunun hepsi hazır olunca tek bir geliştirici hesabı açılacak, hepsi aynı hesaptan yayınlanacak. Bu yüzden 4 oyunda aynı paket ön ekini (`com.tungame.<oyunadı>`) kullanın. Geliştirici adı: **TunHub**.
+
+## Verilen kararlar (25.11.2026)
+
+| Konu | Karar | Sonucu |
+| --- | --- | --- |
+| Paket adı | `com.tungame.saklikose` | İlk yüklemeden sonra **asla** değiştirilemez |
+| Gelir modeli | Ücretsiz, reklamsız, satın alma yok | Play Console'da "Ücretsiz" seçilir; sonradan ücretliye çevrilemez (uygulama içi satın alma ileride eklenebilir) |
+| Hedef kitle | 13 yaş ve üzeri | Families politikası uygulanmaz. Mağaza görselleri ve metinleri çocuklara yönelik görünmemeli |
+| Gizlilik politikası | https://tunc-gamze.github.io/tungame-privacy/sakli-kose/ | 4 oyunun ortak reposu Tunc-Gamze/tungame-privacy (GitHub Pages) |
+| İletişim e-postası | Diğer TunHub oyunlarıyla aynı adres | Gizlilik sayfasında yazılı |
 
 ## 0. Hesap açmadan önce (hazırlık)
 
 - [ ] Gerçek telefonda test: `docs/ANDROID_YAYIN.md` içindeki komutlarla debug APK kurun (`adb install app-debug.apk`) ve test tablosunu telefonda tekrarlayın.
 - [ ] Upload key oluşturun ve iki ayrı yere yedekleyin (`docs/ANDROID_YAYIN.md` → Upload key).
-- [ ] Gizlilik politikasını yayınlayın: `docs/store/gizlilik-politikasi.md` içindeki boşlukları doldurun ve herkese açık bir **https** sayfaya koyun (GitHub Pages, Google Sites vb.). PDF olamaz, giriş gerektiremez, dünyanın her yerinden açılmalı. Google, veri toplamayan uygulamalarda da politikayı hem mağaza sayfasında hem de uygulama içinde istiyor. Adresi `src/ui/privacy.js` → `PRIVACY_POLICY_URL` alanına yazın, sonra yeniden derleyin.
-- [ ] İletişim e-postası belirleyin. Mağaza sayfasında herkese açık görünür.
+- [ ] Gizlilik sayfasının yayında olduğunu kontrol edin: https://tunc-gamze.github.io/tungame-privacy/sakli-kose/ (Google, veri toplamayan uygulamalarda da politikayı hem mağaza sayfasında hem uygulama içinde istiyor; uygulama içindeki bağlantı bu adrese ayarlı).
 
 ## 1. Geliştirici hesabı
 
@@ -25,10 +34,10 @@ Plan: 4 oyunun hepsi hazır olunca tek bir geliştirici hesabı açılacak, heps
 ## 2. Uygulama oluşturma
 
 Play Console → **Uygulama oluştur**:
-- Uygulama adı: `Saklı Köşe: Eşya Bulma`
+- Uygulama adı: `Saklı Köşe: İngilizce Kelime`
 - Varsayılan dil: Türkçe (tr-TR)
 - Uygulama mı oyun mu: **Oyun**
-- Ücretsiz mi ücretli mi: **Ücretsiz** (sonradan ücretliye çevrilemez)
+- Ücretsiz mi ücretli mi: **Ücretsiz** (karar verildi; sonradan ücretliye çevrilemez)
 - Beyanları onaylayın.
 
 ## 3. Mağaza kaydı ve Uygulama içeriği
@@ -37,15 +46,15 @@ Play Console → **Uygulama oluştur**:
 - Kısa ve uzun açıklama: `docs/store/magaza-metinleri.md` (TR + EN; İngilizceyi "Çeviri ekle" ile ekleyin)
 - Uygulama ikonu: `docs/store/icon-512.png`
 - Öne çıkan görsel: `docs/store/feature-graphic-1024x500.png`
-- Telefon ekran görüntüleri: `docs/store/screenshots/` (5 adet, 1080×1920)
-- Kategori: Bulmaca. İletişim e-postası.
+- Telefon ekran görüntüleri: `docs/store/screenshots/` (1080×1920)
+- Kategori: Oyun → **Eğitici**. Etiketler: `docs/store/magaza-metinleri.md`. İletişim e-postası: diğer TunHub oyunlarıyla aynı adres.
 
 **Uygulama içeriği** (Politika → Uygulama içeriği): `docs/store/data-safety-ve-iarc.md` dosyasındaki cevaplar.
-- Gizlilik politikası URL'si (hedef kitle bölümü bu girilmeden açılmıyor)
+- Gizlilik politikası URL'si: https://tunc-gamze.github.io/tungame-privacy/sakli-kose/ (hedef kitle bölümü bu girilmeden açılmıyor)
 - Uygulama erişimi: kısıtlama yok
 - Reklamlar: hayır
 - İçerik derecelendirmesi: IARC anketi
-- Hedef kitle: öneri 13+
+- Hedef kitle: **13–15, 16–17, 18 ve üzeri** (karar verildi). "Uygulama çocukların ilgisini çekebilir mi?" sorusunu dürüstçe cevaplayın; ayrıntı `docs/store/data-safety-ve-iarc.md`
 - Veri güvenliği: veri toplanmıyor
 
 ## 4. Dahili test (internal testing)

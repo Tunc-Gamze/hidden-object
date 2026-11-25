@@ -22,7 +22,7 @@ export function createGameView(root, level, onRestart, onHint, actions = {}) {
       <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
     </main>
     <footer><span>SAKLI KÖŞE</span><span>Bir oda. ${level.objects.length} yeni kelime.</span></footer>
-    <dialog id="completion" aria-labelledby="completion-title"><div class="completion-content"><span class="completion-symbol" aria-hidden="true">✦</span><p class="eyebrow">HER ŞEY YERİNİ BULDU</p><h2 id="completion-title">Seviye Tamamlandı</h2><p>Bu odanın bütün küçük sırlarını keşfettin.</p><dl class="results"><div><dt>Bulunan nesne</dt><dd id="result-found"></dd></div><div><dt>Yanlış tıklama</dt><dd id="result-mistakes"></dd></div><div><dt>Tamamlama süresi</dt><dd id="result-time"></dd></div><div><dt>Kullanılan ipucu</dt><dd id="result-hints"></dd></div><div class="total-score"><dt>Toplam skor</dt><dd id="result-score"></dd></div></dl><section class="room-words" aria-labelledby="room-words-title"><h3 id="room-words-title">Bu odada öğrendiğin kelimeler</h3><div class="word-grid">${level.objects.map(object => wordChip(object)).join('')}</div></section><button class="replay" type="button">Tekrar Oyna <span aria-hidden="true">↻</span></button></div></dialog>`;
+    <dialog id="completion" aria-labelledby="completion-title"><div class="completion-content"><span class="completion-symbol" aria-hidden="true">✦</span><p class="eyebrow">HER ŞEY YERİNİ BULDU</p><h2 id="completion-title">Seviye Tamamlandı</h2><p id="completion-note">Bu odanın bütün eşyalarını buldun.</p><dl class="results"><div><dt>Bulunan nesne</dt><dd id="result-found"></dd></div><div><dt>Yanlış tıklama</dt><dd id="result-mistakes"></dd></div><div><dt>Tamamlama süresi</dt><dd id="result-time"></dd></div><div><dt>Kullanılan ipucu</dt><dd id="result-hints"></dd></div><div class="total-score"><dt>Toplam skor</dt><dd id="result-score"></dd></div></dl><section class="room-words" aria-labelledby="room-words-title"><h3 id="room-words-title">Bu odada öğrendiğin kelimeler</h3><div class="word-grid">${level.objects.map(object => wordChip(object)).join('')}</div></section><button class="replay" type="button">Tekrar Oyna <span aria-hidden="true">↻</span></button></div></dialog>`;
 
   const find = selector => root.querySelector(selector);
   const dialog = find('#completion');
@@ -105,6 +105,7 @@ export function createGameView(root, level, onRestart, onHint, actions = {}) {
     },
     complete(session, { isLast = false } = {}) {
       find('#result-found').textContent = `${session.found.size} / ${level.objects.length}`;
+      find('#completion-note').textContent = `${level.objects.length} eşyanın İngilizcesini öğrendin. Dinlemek için bir kelimeye dokun.`;
       find('#result-mistakes').textContent = session.mistakes;
       find('#result-time').textContent = formatTime(session.elapsedMs);
       find('#result-hints').textContent = session.usedHints;

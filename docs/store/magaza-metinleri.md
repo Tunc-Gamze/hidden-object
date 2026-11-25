@@ -61,15 +61,14 @@ Oyunun ana amacı, eşyaların İngilizcesini Türkçe karşılıklarıyla birli
 | --- | --- | --- |
 | Uygulama ikonu 512×512, 32-bit PNG | `icon-512.png` | Hazır |
 | Öne çıkan görsel 1024×500, 24-bit PNG | `feature-graphic-1024x500.png` | Hazır (kaynak: `scripts/feature-graphic.html`) |
-| Telefon ekran görüntüleri, 1080×1920 (9:16) | `screenshots/01…05-*.png` | 5 adet hazır (Pixel 6 emülatörü) |
+| Telefon ekran görüntüleri, 1080×1920 (9:16) | `screenshots/01…04-*.png` | 4 adet hazır (Pixel 6 emülatörü, 25.11.2026) |
 | 7" / 10" tablet ekran görüntüleri | — | İsteğe bağlı. Oyun telefon için dikey kilitli, eklenmedi |
 | Tanıtım videosu | — | İsteğe bağlı, yok |
 
 Ekran görüntüsü önerilen alt metinleri (en fazla 140 karakter):
-1. `01-list` — Oda seçimi: tamamlanan odalar ve en iyi skorlar
-2. `02-grid` — Korsan kamarası, dağ kulübesi ve diğer kilitli odalar
-3. `03-pirate` — İngilizce kelime listesi: kelimeyi oku, eşyayı bul
-4. `04-winter` — Bulunan eşyanın İngilizcesi ve Türkçesi
-5. `05-complete` — Oda tamamlandı ekranı ve toplam skor
+1. `01-rooms` — 12 oda, 120 İngilizce kelime: Bul, dinle, öğren
+2. `02-find-words` — İngilizce kelimeyi oku, eşyayı bul; bulunca Türkçesi açılır ve okunuşu duyulur
+3. `03-room-words` — Oda sonunda o odada öğrendiğin kelimeler, dokununca okunuyor
+4. `04-word-book` — Kelime Defteri: tamamladığın odaların bütün kelimeleri
 
-> **Not:** Mevcut 5 ekran görüntüsü öğrenme özelliklerinden (kelime kartı, Kelime Defteri, oda sonu kelime özeti) önce çekildi. Yayından önce bunları gösteren görüntülerle yenilenmeli. Öne çıkan görseldeki metin de "İngilizce kelime öğren" mesajını taşıyacak şekilde güncellenmeli.
+> **Not:** Öne çıkan görsel (`feature-graphic-1024x500.png`) hâlâ eski "eşya bulma" mesajını taşıyor. Yayından önce "İngilizce kelime öğren" vurgusuyla yenilenmeli.

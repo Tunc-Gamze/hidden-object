@@ -27,11 +27,12 @@ Uygulamaya ileride reklam, analitik (Firebase vb.), çökme raporlama veya çevr
 
 ### Hedef kitle önerisi
 
-Oyun her yaşa uygun. Yine de ilk sürüm için **"13–15, 16–17, 18 ve üzeri"** seçmenizi öneririm:
+**Karar (25.11.2026): 13–15, 16–17, 18 ve üzeri.** Oyun her yaşa uygun, ama ilk sürüm 13+ olarak yayınlanacak:
 - 13 yaş altı grup seçilirse uygulama Families (Aileler) politikasına tabi olur. Saklı Köşe veri toplamadığı ve reklam içermediği için bu politikaya zaten büyük ölçüde uyar, ama inceleme daha sıkı ve uzun olur.
 - Google, mağaza görsellerinde "çocuklara yönelik" izlenimi veren öğeler olup hedef kitlede çocuk yoksa uygulamayı reddedebiliyor. Bizim görsellerimiz sade oda çizimleri, risk düşük.
 - Sonradan çocukları da hedef kitleye eklemek mümkün.
-- **Güncelleme (13.11.2026):** Oyunun ana amacı İngilizce kelime öğretmek. İlkokul/ortaokul çağındaki çocuklar asıl hedefse 13 yaş altı grupları da seçmek doğru olur. O zaman Families politikası geçerli olur: reklam ve veri toplama olmadığı için uyum kolay, ama "Öğretmenlerin Onayladığı" (Teacher Approved) gibi ek programlar ve daha uzun inceleme süresi gündeme gelir. Bu bir iş kararı, yayından önce netleştirilmeli.
+- Oyun İngilizce kelime öğretiyor ve çizimleri sevimli. Play Console "uygulamanız çocukların ilgisini çekebilir mi" diye sorarsa bunu gizlemeyin; Google buna göre ek bilgi isteyebilir. Mağaza metinlerinde "çocuklar için" gibi ifadeler kullanılmıyor, ekran görüntüleri sade oda çizimleri ve kelime listesi.
+- İleride çocukları hedef kitleye eklemek isterseniz Families politikası devreye girer. Reklam ve veri toplama olmadığı için uyum kolay olur.
 
 ## İçerik derecelendirme (IARC) anketi notları
 

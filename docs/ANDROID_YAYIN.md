@@ -4,7 +4,7 @@ Saklı Köşe bir web oyunu (JS + SVG). Android uygulaması **Capacitor 8** ile 
 
 | Ayar | Değer | Neden |
 | --- | --- | --- |
-| applicationId | `com.tuncgames.saklikose` | Yayından sonra değiştirilemez |
+| applicationId | `com.tungame.saklikose` | Yayından sonra değiştirilemez |
 | versionCode / versionName | 1 / 1.0.0 | Her yüklemede versionCode artmalı (`android/app/build.gradle`) |
 | compileSdk / targetSdk | 36 / 36 | Google Play 31 Ağustos 2026'dan beri yeni uygulama ve güncellemelerde API 36 (Android 16) istiyor |
 | minSdk | 24 (Android 7.0) | Capacitor 8'in alt sınırı. Aktif Android cihazların neredeyse tamamını kapsar |
@@ -31,22 +31,19 @@ Oyun içeriği değişince önce `npm run cap:sync`, sonra derleme. Oda arka pla
 
 ## Upload key (yükleme anahtarı): bir kez yapılır
 
-Şifreleri siz belirleyin. Hiçbir yere yazmayın, sadece parola yöneticisine kaydedin. Komut şifreleri etkileşimli olarak sorar (PowerShell):
+Şifreleri siz belirleyin. Hiçbir yere yazmayın, sadece parola yöneticisine kaydedin. Hazır betik keystore'u oluşturur, şifreyi keytool'a sizin girmenizi ister ve repo **dışına** `key.properties` yazar:
 
 ```powershell
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.android-keys\sakli-kose"
-& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v `
-  -keystore "$env:USERPROFILE\.android-keys\sakli-kose\upload-keystore.jks" `
-  -alias upload -keyalg RSA -keysize 2048 -validity 10000
+powershell -ExecutionPolicy Bypass -File scripts\create-upload-key.ps1
 ```
 
-Ardından `%USERPROFILE%\.android-keys\sakli-kose\key.properties` dosyasını oluşturun (repo **dışında**):
+Sonuç: `%USERPROFILE%\.android-keys\sakli-kose\sakli-kose-upload.jks` ve aynı klasörde `key.properties` (Birdsong'daki yapıyla aynı):
 
 ```properties
-storeFile=C:/Users/<kullanıcı>/.android-keys/sakli-kose/upload-keystore.jks
+storeFile=C:/Users/<kullanıcı>/.android-keys/sakli-kose/sakli-kose-upload.jks
 storePassword=<keystore şifresi>
 keyAlias=upload
-keyPassword=<anahtar şifresi>
+keyPassword=<aynı şifre>
 ```
 
 Gradle bu dosyayı otomatik bulur. Başka bir yerde tutmak isterseniz `SAKLI_KOSE_KEY_PROPERTIES` ortam değişkenini veya `-PsakliKoseKeyProperties=<yol>` parametresini kullanın. Dosya yoksa release build **debug anahtarıyla** imzalanır ve uyarı verir. Bu çıktı yalnızca emülatör testi içindir, Play onu reddeder. `.gitignore` dosyası `*.jks`, `*.keystore`, `key.properties`, `*.aab` ve `*.apk` dosyalarını dışarıda tutar.

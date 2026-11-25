@@ -1,4 +1,4 @@
-package com.tuncgames.saklikose;
+package com.tungame.saklikose;
 
 import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;

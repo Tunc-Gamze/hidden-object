@@ -1,4 +1,4 @@
-package com.tuncgames.saklikose;
+package com.tungame.saklikose;
 
 import android.speech.tts.TextToSpeech;
 import com.getcapacitor.JSObject;
