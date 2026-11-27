@@ -60,7 +60,7 @@ Oyunun ana amacı, eşyaların İngilizcesini Türkçe karşılıklarıyla birli
 | Varlık | Dosya | Durum |
 | --- | --- | --- |
 | Uygulama ikonu 512×512, 32-bit PNG | `icon-512.png` | Hazır |
-| Öne çıkan görsel 1024×500, 24-bit PNG | `feature-graphic-1024x500.png` | Hazır (kaynak: `scripts/feature-graphic.html`) |
+| Öne çıkan görsel 1024×500, 24-bit PNG | `feature-graphic-1024x500.png` | Hazır, 27.11.2026: "Eşyaları bul, İngilizcesini öğren" (kaynak: `node scripts/build-feature-graphic.mjs` → `scripts/feature-graphic.html`) |
 | Telefon ekran görüntüleri, 1080×1920 (9:16) | `screenshots/01…04-*.png` | 4 adet hazır (Pixel 6 emülatörü, 25.11.2026) |
 | 7" / 10" tablet ekran görüntüleri | — | İsteğe bağlı. Oyun telefon için dikey kilitli, eklenmedi |
 | Tanıtım videosu | — | İsteğe bağlı, yok |
@@ -71,4 +71,3 @@ Ekran görüntüsü önerilen alt metinleri (en fazla 140 karakter):
 3. `03-room-words` — Oda sonunda o odada öğrendiğin kelimeler, dokununca okunuyor
 4. `04-word-book` — Kelime Defteri: tamamladığın odaların bütün kelimeleri
 
-> **Not:** Öne çıkan görsel (`feature-graphic-1024x500.png`) hâlâ eski "eşya bulma" mesajını taşıyor. Yayından önce "İngilizce kelime öğren" vurgusuyla yenilenmeli.
