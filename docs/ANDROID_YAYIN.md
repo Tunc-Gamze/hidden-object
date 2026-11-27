@@ -46,6 +46,10 @@ keyAlias=upload
 keyPassword=<aynı şifre>
 ```
 
+**Durum (27.11.2026):** Upload key oluşturuldu. Sertifika: `CN=TunHub, OU=TunHub, O=TunHub, L=Kayseri, ST=Kayseri, C=TR`, 2054'e kadar geçerli.
+SHA-256 parmak izi: `2A:21:97:1E:47:38:D9:35:DF:11:F3:0A:36:8C:2B:0B:E0:51:83:60:1D:AB:31:7B:45:87:A7:AC:E6:F8:42:C2`
+(Play Console'a ilk AAB yüklendiğinde **Uygulama bütünlüğü → Uygulama imzalama** sayfasındaki "Yükleme anahtarı sertifikası" bu değerle aynı olmalı.)
+
 Gradle bu dosyayı otomatik bulur. Başka bir yerde tutmak isterseniz `SAKLI_KOSE_KEY_PROPERTIES` ortam değişkenini veya `-PsakliKoseKeyProperties=<yol>` parametresini kullanın. Dosya yoksa release build **debug anahtarıyla** imzalanır ve uyarı verir. Bu çıktı yalnızca emülatör testi içindir, Play onu reddeder. `.gitignore` dosyası `*.jks`, `*.keystore`, `key.properties`, `*.aab` ve `*.apk` dosyalarını dışarıda tutar.
 
 **Play App Signing:** Play Console, uygulamayı kullanıcılara Google'ın sakladığı *uygulama imzalama anahtarı* ile imzalar. Sizin anahtarınız sadece yüklemeyi doğrulayan *upload key* olur. Upload key kaybolursa veya çalınırsa Play Console destek üzerinden sıfırlatılabilir; anahtarı kendiniz tutsaydınız uygulamayı bir daha güncelleyemezdiniz. Yine de `upload-keystore.jks` dosyasını ve şifrelerini en az iki ayrı yere yedekleyin (ör. şifreli bir USB bellek ve parola yöneticisi). Diğer 3 oyun için ayrı keystore oluşturun.
